@@ -7,7 +7,7 @@
                 <i class="fa-solid fa-arrow-left me-1"></i> Back to listing
             </a>
             <h2 class="mt-2 mb-1">Edit Listing</h2>
-            <p class="text-secondary small">Update the information, pricing, or imagery for this property.</p>
+            <p class="text-secondary small">Update the information, pricing, capacity, or imagery for this property.</p>
         </div>
 
         <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
@@ -57,6 +57,72 @@
                     required
                 ><%= listing.description %></textarea>
                 <div class="invalid-feedback">Please provide a description.</div>
+            </div>
+
+            <!-- Capacity & Room Specs -->
+            <div class="row g-3 mb-3">
+                <div class="col-6 col-md-3">
+                    <label for="guests" class="form-label fw-semibold small">Max Guests</label>
+                    <input type="number" name="listing[guests]" id="guests" value="<%= listing.guests || 4 %>" min="1" max="25" class="form-control form-control-custom" required>
+                </div>
+                <div class="col-6 col-md-3">
+                    <label for="bedrooms" class="form-label fw-semibold small">Bedrooms</label>
+                    <input type="number" name="listing[bedrooms]" id="bedrooms" value="<%= listing.bedrooms || 2 %>" min="1" max="20" class="form-control form-control-custom" required>
+                </div>
+                <div class="col-6 col-md-3">
+                    <label for="beds" class="form-label fw-semibold small">Beds</label>
+                    <input type="number" name="listing[beds]" id="beds" value="<%= listing.beds || 2 %>" min="1" max="30" class="form-control form-control-custom" required>
+                </div>
+                <div class="col-6 col-md-3">
+                    <label for="baths" class="form-label fw-semibold small">Bathrooms</label>
+                    <input type="number" name="listing[baths]" id="baths" value="<%= listing.baths || 2 %>" min="1" max="15" class="form-control form-control-custom" required>
+                </div>
+            </div>
+
+            <!-- Amenities Selector -->
+            <% 
+                let currentAmenities = listing.amenities || ["Wifi", "Kitchen", "Air conditioning", "Free parking", "TV"];
+            %>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Amenities Offered</label>
+                <div class="row row-cols-2 row-cols-md-3 g-2">
+                    <div class="col">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="listing[amenities]" value="Wifi" id="amenityWifi" <%= currentAmenities.includes("Wifi") ? "checked" : "" %>>
+                            <label class="form-check-label small" for="amenityWifi">Fast Wifi</label>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="listing[amenities]" value="Kitchen" id="amenityKitchen" <%= currentAmenities.includes("Kitchen") ? "checked" : "" %>>
+                            <label class="form-check-label small" for="amenityKitchen">Equipped Kitchen</label>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="listing[amenities]" value="Air conditioning" id="amenityAC" <%= currentAmenities.includes("Air conditioning") ? "checked" : "" %>>
+                            <label class="form-check-label small" for="amenityAC">Air conditioning</label>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="listing[amenities]" value="Free parking" id="amenityParking" <%= currentAmenities.includes("Free parking") ? "checked" : "" %>>
+                            <label class="form-check-label small" for="amenityParking">Free parking</label>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="listing[amenities]" value="TV" id="amenityTV" <%= currentAmenities.includes("TV") ? "checked" : "" %>>
+                            <label class="form-check-label small" for="amenityTV">Smart TV</label>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="listing[amenities]" value="Pet friendly" id="amenityPets" <%= currentAmenities.includes("Pet friendly") ? "checked" : "" %>>
+                            <label class="form-check-label small" for="amenityPets">Pet friendly</label>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Current Image & Upload New -->

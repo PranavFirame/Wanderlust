@@ -1,0 +1,298 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-4">
+    <!-- Header with Live Search -->
+    <div class="row justify-content-center text-center my-4">
+        <div class="col-lg-8">
+            <span class="badge bg-light text-danger border px-3 py-2 rounded-pill fw-bold text-uppercase mb-2" style="font-size: 0.75rem; letter-spacing: 0.5px;">
+                Support &amp; FAQ
+            </span>
+            <h1 class="fw-bold display-5 mb-3">How can we help you?</h1>
+            <p class="lead text-secondary mb-4">
+                Find clear answers about booking stays, hosting properties, account security, and reservation cancellations.
+            </p>
+
+            <!-- Working Client-Side FAQ Search Bar -->
+            <div class="search-pill-container mx-auto shadow-md" style="max-width: 580px;">
+                <input 
+                    type="search" 
+                    id="faqSearchInput" 
+                    placeholder="Search help topics (e.g., cancel, deposit, pet, host, refund)..." 
+                    oninput="filterFaqs(this.value)"
+                    autocomplete="off"
+                >
+                <button class="search-pill-btn" type="button" title="Search FAQ">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+            <p id="faqSearchCount" class="text-secondary small mt-2 d-none"></p>
+        </div>
+    </div>
+
+    <!-- Category Shortcuts -->
+    <div class="row g-3 my-4">
+        <div class="col-6 col-md-3">
+            <a href="#guestFaqs" class="card border rounded-4 p-3 text-center text-decoration-none bg-white shadow-sm h-100 hover-card">
+                <i class="fa-solid fa-suitcase-rolling text-danger fs-3 mb-2"></i>
+                <strong class="text-dark d-block">Booking Stays</strong>
+                <small class="text-secondary">Reservations &amp; dates</small>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a href="#cancellationFaqs" class="card border rounded-4 p-3 text-center text-decoration-none bg-white shadow-sm h-100 hover-card">
+                <i class="fa-solid fa-calendar-xmark text-danger fs-3 mb-2"></i>
+                <strong class="text-dark d-block">Cancellations</strong>
+                <small class="text-secondary">Refund rules &amp; policies</small>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a href="#hostFaqs" class="card border rounded-4 p-3 text-center text-decoration-none bg-white shadow-sm h-100 hover-card">
+                <i class="fa-solid fa-house-chimney-user text-danger fs-3 mb-2"></i>
+                <strong class="text-dark d-block">Hosting a Space</strong>
+                <small class="text-secondary">Listing setup &amp; payouts</small>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a href="#accountFaqs" class="card border rounded-4 p-3 text-center text-decoration-none bg-white shadow-sm h-100 hover-card">
+                <i class="fa-solid fa-user-shield text-danger fs-3 mb-2"></i>
+                <strong class="text-dark d-block">Account &amp; Safety</strong>
+                <small class="text-secondary">Profile &amp; password</small>
+            </a>
+        </div>
+    </div>
+
+    <!-- Accordion FAQ Sections -->
+    <div class="row justify-content-center my-4">
+        <div class="col-lg-10" id="faqAccordionContainer">
+
+            <!-- 1. Guest & Booking FAQs -->
+            <div class="faq-group mb-4" id="guestFaqs">
+                <h4 class="fw-bold mb-3 d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-suitcase-rolling text-danger"></i> Booking Accommodations
+                </h4>
+
+                <div class="accordion custom-accordion shadow-sm" id="accordionBooking">
+                    <div class="accordion-item faq-item" data-keywords="booking reserve dates calendar price total checkout">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseB1">
+                                How does reservation pricing work on Wanderlust?
+                            </button>
+                        </h2>
+                        <div id="collapseB1" class="accordion-collapse collapse" data-bs-parent="#accordionBooking">
+                            <div class="accordion-body text-secondary">
+                                When reserving a property, your total consists of the base nightly rate multiplied by the number of nights, a fixed cleaning fee (&#8377;850), the Wanderlust service fee (&#8377;1,200), and mandatory 18% GST on accommodation charges. The full price breakdown is displayed on the property details widget before you click Reserve.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item faq-item" data-keywords="overlap conflict dates duplicate calendar booking">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseB2">
+                                What happens if two travelers try to book the same dates?
+                            </button>
+                        </h2>
+                        <div id="collapseB2" class="accordion-collapse collapse" data-bs-parent="#accordionBooking">
+                            <div class="accordion-body text-secondary">
+                                Wanderlust features automated server-side date-overlap validation. The moment a reservation is saved, those dates are locked. Any conflicting submission is immediately rejected, guaranteeing that properties cannot be double-booked.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item faq-item" data-keywords="guest capacity children bedrooms beds">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseB3">
+                                Can I bring more guests than the listing capacity?
+                            </button>
+                        </h2>
+                        <div id="collapseB3" class="accordion-collapse collapse" data-bs-parent="#accordionBooking">
+                            <div class="accordion-body text-secondary">
+                                No. Each property specifies a maximum guest capacity established by the host to comply with safety and comfort standards. You can filter properties by guest capacity on the Explore page.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Cancellation FAQs -->
+            <div class="faq-group mb-4" id="cancellationFaqs">
+                <h4 class="fw-bold mb-3 d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-calendar-xmark text-danger"></i> Cancellations &amp; Modifications
+                </h4>
+
+                <div class="accordion custom-accordion shadow-sm" id="accordionCancellation">
+                    <div class="accordion-item faq-item" data-keywords="cancel booking trips reservation refund deadline">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseC1">
+                                How do I cancel a confirmed reservation?
+                            </button>
+                        </h2>
+                        <div id="collapseC1" class="accordion-collapse collapse" data-bs-parent="#accordionCancellation">
+                            <div class="accordion-body text-secondary">
+                                Log in to your account, click on <a href="/trips" class="text-danger fw-semibold">My Trips</a> in the user menu, locate your upcoming reservation, and click the <strong>Cancel Stay</strong> button. You will be prompted to confirm your cancellation.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item faq-item" data-keywords="refund rules cancellation policy deadline">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseC2">
+                                What is the standard cancellation deadline?
+                            </button>
+                        </h2>
+                        <div id="collapseC2" class="accordion-collapse collapse" data-bs-parent="#accordionCancellation">
+                            <div class="accordion-body text-secondary">
+                                Most accommodations offer free cancellation up to 48 hours prior to the check-in date. Full details and guidelines are documented on our <a href="/cancellation-options" class="text-danger fw-semibold">Cancellation Options</a> page.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Host FAQs -->
+            <div class="faq-group mb-4" id="hostFaqs">
+                <h4 class="fw-bold mb-3 d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-house-chimney-user text-danger"></i> Hosting on Wanderlust
+                </h4>
+
+                <div class="accordion custom-accordion shadow-sm" id="accordionHost">
+                    <div class="accordion-item faq-item" data-keywords="host listing publish add property space">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseH1">
+                                How do I list my property?
+                            </button>
+                        </h2>
+                        <div id="collapseH1" class="accordion-collapse collapse" data-bs-parent="#accordionHost">
+                            <div class="accordion-body text-secondary">
+                                Signed-in users can click <a href="/listings/new" class="text-danger fw-semibold">Host your space</a> in the navigation bar. Provide a title, property category, location, nightly price, guest capacity, amenities, and photos to publish your listing instantly.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item faq-item" data-keywords="earnings payout revenue host dashboard analytics">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseH2">
+                                Where can I see my booking revenue and reservations?
+                            </button>
+                        </h2>
+                        <div id="collapseH2" class="accordion-collapse collapse" data-bs-parent="#accordionHost">
+                            <div class="accordion-body text-secondary">
+                                Visit your <a href="/host/dashboard" class="text-danger fw-semibold">Host Dashboard</a> to view real-time metrics, active guest reservations, completed visits, and total calculated host revenue.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Account & Safety FAQs -->
+            <div class="faq-group mb-4" id="accountFaqs">
+                <h4 class="fw-bold mb-3 d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-user-shield text-danger"></i> Account Security &amp; Settings
+                </h4>
+
+                <div class="accordion custom-accordion shadow-sm" id="accordionAccount">
+                    <div class="accordion-item faq-item" data-keywords="password change reset profile email avatar">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseA1">
+                                How do I change my password or avatar?
+                            </button>
+                        </h2>
+                        <div id="collapseA1" class="accordion-collapse collapse" data-bs-parent="#accordionAccount">
+                            <div class="accordion-body text-secondary">
+                                Go to <a href="/profile" class="text-danger fw-semibold">Account &amp; Profile</a>. You can upload a new profile picture, update your display details, or use the Change Password form with current password verification.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty Search Results Alert -->
+            <div id="noFaqResults" class="text-center py-4 bg-light rounded-4 border d-none">
+                <i class="fa-solid fa-circle-question fa-2x text-muted mb-2"></i>
+                <h6 class="fw-bold">No matching questions found</h6>
+                <p class="text-secondary small mb-2">Try searching for keywords like "cancel", "pricing", "dates", or "host".</p>
+                <button class="btn btn-outline-secondary btn-sm rounded-pill" onclick="clearFaqSearch()">
+                    Clear Search
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Contact Support Card (Direct email channel without pretending a mock ticket was filed) -->
+    <div class="card border rounded-4 p-4 p-md-5 my-4 bg-light text-center shadow-sm">
+        <h4 class="fw-bold mb-2">Still need assistance?</h4>
+        <p class="text-secondary small mb-4" style="max-width: 580px; margin: 0 auto;">
+            Our support desk is available to assist with active reservations, host queries, and technical questions.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="mailto:support@wanderlust.com" class="btn btn-dark rounded-pill px-4 py-2 fw-semibold">
+                <i class="fa-solid fa-envelope me-1"></i> Email support@wanderlust.com
+            </a>
+            <a href="/cancellation-options" class="btn btn-outline-dark rounded-pill px-4 py-2 fw-semibold">
+                View Cancellation Policy
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function filterFaqs(query) {
+        const q = query.trim().toLowerCase();
+        const items = document.querySelectorAll('.faq-item');
+        const groups = document.querySelectorAll('.faq-group');
+        const noResults = document.getElementById('noFaqResults');
+        const countLabel = document.getElementById('faqSearchCount');
+
+        if (!q) {
+            items.forEach(el => el.classList.remove('d-none'));
+            groups.forEach(el => el.classList.remove('d-none'));
+            noResults.classList.add('d-none');
+            countLabel.classList.add('d-none');
+            return;
+        }
+
+        let matchCount = 0;
+        items.forEach(el => {
+            const text = (el.innerText + ' ' + (el.getAttribute('data-keywords') || '')).toLowerCase();
+            if (text.includes(q)) {
+                el.classList.remove('d-none');
+                matchCount++;
+                // Auto expand matching accordion
+                const collapse = el.querySelector('.accordion-collapse');
+                if (collapse && typeof bootstrap !== 'undefined') {
+                    const bsCollapse = new bootstrap.Collapse(collapse, { toggle: false });
+                    bsCollapse.show();
+                }
+            } else {
+                el.classList.add('d-none');
+            }
+        });
+
+        // Hide empty group headers
+        groups.forEach(g => {
+            const visibleItems = g.querySelectorAll('.faq-item:not(.d-none)');
+            if (visibleItems.length === 0) {
+                g.classList.add('d-none');
+            } else {
+                g.classList.remove('d-none');
+            }
+        });
+
+        if (matchCount === 0) {
+            noResults.classList.remove('d-none');
+            countLabel.classList.add('d-none');
+        } else {
+            noResults.classList.add('d-none');
+            countLabel.textContent = `Found ${matchCount} matching question${matchCount === 1 ? '' : 's'}`;
+            countLabel.classList.remove('d-none');
+        }
+    }
+
+    function clearFaqSearch() {
+        const input = document.getElementById('faqSearchInput');
+        if (input) {
+            input.value = '';
+            filterFaqs('');
+        }
+    }
+</script>

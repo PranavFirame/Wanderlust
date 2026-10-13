@@ -1,0 +1,127 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-4">
+    <!-- Header -->
+    <div class="mb-4">
+        <span class="badge bg-light text-danger border px-3 py-2 rounded-pill fw-bold text-uppercase mb-2" style="font-size: 0.75rem; letter-spacing: 0.5px;">
+            Navigation Directory
+        </span>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <h1 class="fw-bold display-6 mb-1">Wanderlust Sitemap</h1>
+                <p class="text-secondary small mb-0">Complete index of public accommodations, categories, policies, and company pages.</p>
+            </div>
+            <a href="/sitemap.xml" target="_blank" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                <i class="fa-solid fa-code me-1"></i> View XML Sitemap
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-4 my-2">
+        <!-- 1. Main Navigation & Exploration -->
+        <div class="col-md-4">
+            <div class="card border rounded-4 p-4 shadow-sm h-100 bg-white">
+                <h5 class="fw-bold mb-3 text-dark d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-compass text-danger"></i> Exploration
+                </h5>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2"><a href="/" class="text-secondary text-decoration-none hover-dark">&rarr; Home (Landing Page)</a></li>
+                    <li class="mb-2"><a href="/listings" class="text-secondary text-decoration-none hover-dark">&rarr; Explore All Stays (<%= totalListings %> listings)</a></li>
+                    <li class="mb-2"><a href="/listings?sort=price_asc" class="text-secondary text-decoration-none hover-dark">&rarr; Budget Stays (Price: Low to High)</a></li>
+                    <li class="mb-2"><a href="/listings?sort=rating" class="text-secondary text-decoration-none hover-dark">&rarr; Top-Rated Stays</a></li>
+                    <li class="mb-2"><a href="/stories" class="text-secondary text-decoration-none hover-dark">&rarr; Travel Stories &amp; Editorial Guides</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 2. Categories Directory -->
+        <div class="col-md-4">
+            <div class="card border rounded-4 p-4 shadow-sm h-100 bg-white">
+                <h5 class="fw-bold mb-3 text-dark d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-layer-group text-primary"></i> Browse by Category
+                </h5>
+                <ul class="list-unstyled mb-0">
+                    <% for(let cat of categories) { %>
+                        <li class="mb-2">
+                            <a href="/listings?category=<%= encodeURIComponent(cat) %>" class="text-secondary text-decoration-none hover-dark">
+                                &rarr; <%= cat %> Stays
+                            </a>
+                        </li>
+                    <% } %>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 3. Account & Hosting -->
+        <div class="col-md-4">
+            <div class="card border rounded-4 p-4 shadow-sm h-100 bg-white">
+                <h5 class="fw-bold mb-3 text-dark d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-user-circle text-success"></i> Traveler &amp; Host Hub
+                </h5>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2"><a href="/login" class="text-secondary text-decoration-none hover-dark">&rarr; Traveler Log In</a></li>
+                    <li class="mb-2"><a href="/signup" class="text-secondary text-decoration-none hover-dark">&rarr; Create New Account</a></li>
+                    <li class="mb-2"><a href="/profile" class="text-secondary text-decoration-none hover-dark">&rarr; Account &amp; Profile Settings</a></li>
+                    <li class="mb-2"><a href="/trips" class="text-secondary text-decoration-none hover-dark">&rarr; My Trips &amp; Reservations</a></li>
+                    <li class="mb-2"><a href="/wishlist" class="text-secondary text-decoration-none hover-dark">&rarr; Saved Wishlist</a></li>
+                    <li class="mb-2"><a href="/listings/new" class="text-secondary text-decoration-none hover-dark">&rarr; Host Your Space</a></li>
+                    <li class="mb-2"><a href="/host/dashboard" class="text-secondary text-decoration-none hover-dark">&rarr; Host Management Dashboard</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Company, Support & Policy Pages (All 13 Links) -->
+    <div class="row g-4 my-2">
+        <div class="col-md-4">
+            <div class="card border rounded-4 p-4 shadow-sm h-100 bg-light">
+                <h5 class="fw-bold mb-3 text-dark">Company Information</h5>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2"><a href="/about" class="text-secondary text-decoration-none hover-dark">&rarr; About Us</a></li>
+                    <li class="mb-2"><a href="/careers" class="text-secondary text-decoration-none hover-dark">&rarr; Careers</a></li>
+                    <li class="mb-2"><a href="/press" class="text-secondary text-decoration-none hover-dark">&rarr; Press &amp; Newsroom</a></li>
+                    <li class="mb-2"><a href="/stories" class="text-secondary text-decoration-none hover-dark">&rarr; Travel Stories</a></li>
+                    <li class="mb-2"><a href="/company-details" class="text-secondary text-decoration-none hover-dark">&rarr; Company Details</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border rounded-4 p-4 shadow-sm h-100 bg-light">
+                <h5 class="fw-bold mb-3 text-dark">Help &amp; Support</h5>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2"><a href="/help" class="text-secondary text-decoration-none hover-dark">&rarr; Help Center &amp; FAQ</a></li>
+                    <li class="mb-2"><a href="/protection" class="text-secondary text-decoration-none hover-dark">&rarr; WanderCover Protection</a></li>
+                    <li class="mb-2"><a href="/accessibility" class="text-secondary text-decoration-none hover-dark">&rarr; Disability &amp; Accessibility Support</a></li>
+                    <li class="mb-2"><a href="/cancellation-options" class="text-secondary text-decoration-none hover-dark">&rarr; Cancellation Options</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border rounded-4 p-4 shadow-sm h-100 bg-light">
+                <h5 class="fw-bold mb-3 text-dark">Legal &amp; Policies</h5>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2"><a href="/privacy" class="text-secondary text-decoration-none hover-dark">&rarr; Privacy Policy</a></li>
+                    <li class="mb-2"><a href="/terms" class="text-secondary text-decoration-none hover-dark">&rarr; Terms of Service</a></li>
+                    <li class="mb-2"><a href="/anti-discrimination" class="text-secondary text-decoration-none hover-dark">&rarr; Anti-discrimination Policy</a></li>
+                    <li class="mb-2"><a href="/sitemap" class="text-secondary text-decoration-none hover-dark">&rarr; HTML Sitemap</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Sample Live Stays Directory -->
+    <div class="card border rounded-4 p-4 my-4 bg-white shadow-sm">
+        <h5 class="fw-bold mb-3 text-dark">Featured Accommodation Direct Links</h5>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-2">
+            <% for (let item of listings) { %>
+                <div class="col">
+                    <a href="/listings/<%= item._id %>" class="text-secondary small text-decoration-none text-truncate d-block hover-dark">
+                        &bull; <%= item.title %> (<%= item.location %>, <%= item.country %>)
+                    </a>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>

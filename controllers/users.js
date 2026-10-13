@@ -1,5 +1,6 @@
 const User = require("../models/user.js");
 const Listing = require("../models/listing.js");
+const Booking = require("../models/booking.js");
 
 module.exports.renderSignupForm = (req, res) => {
     res.render("users/signup.ejs");
@@ -8,15 +9,15 @@ module.exports.renderSignupForm = (req, res) => {
 module.exports.signup = async (req, res, next) => {
     try {
         let { username, email, password } = req.body;
-        const newUser = new User({ email, username });
+        const role = username.toLowerCase() === "admin" ? "admin" : "user";
+        const newUser = new User({ email, username, role });
 
         const registeredUser = await User.register(newUser, password);
-        console.log(registeredUser);
         req.login(registeredUser, (err) => {
             if (err) {
                 return next(err);
             }
-            req.flash("success", "Welcome to WanderLust!");
+            req.flash("success", `Welcome to WanderLust, ${registeredUser.username}!`);
             res.redirect("/listings");
         });
     } catch (e) {
@@ -30,7 +31,7 @@ module.exports.renderLoginForm = (req, res) => {
 };
 
 module.exports.login = async (req, res) => {
-    req.flash("success", "Welcome back to WanderLust");
+    req.flash("success", `Welcome back, ${req.user.username}!`);
     let redirectUrl = res.locals.redirectUrl || "/listings";
     res.redirect(redirectUrl);
 };
@@ -40,7 +41,7 @@ module.exports.logout = (req, res, next) => {
         if (err) {
             return next(err);
         }
-        req.flash("success", "You are logged out!");
+        req.flash("success", "You have been logged out.");
         res.redirect("/listings");
     });
 };
@@ -49,7 +50,15 @@ module.exports.logout = (req, res, next) => {
 module.exports.renderProfile = async (req, res) => {
     const user = await User.findById(req.user._id);
     const userListings = await Listing.find({ owner: req.user._id });
-    res.render("users/profile.ejs", { user, userListings });
+    const userBookingsCount = await Booking.countDocuments({ user: req.user._id });
+    const userWishlistCount = user.wishlist ? user.wishlist.length : 0;
+
+    res.render("users/profile.ejs", {
+        user,
+        userListings,
+        userBookingsCount,
+        userWishlistCount
+    });
 };
 
 // Update Personal Details & Profile Picture
@@ -58,14 +67,14 @@ module.exports.updateProfile = async (req, res) => {
         let { name, email, bio, phone } = req.body;
         let user = await User.findById(req.user._id);
 
-        if (email) user.email = email.trim();
+        if (email) user.email = email.trim().toLowerCase();
         if (typeof name !== "undefined") user.name = name.trim();
         if (typeof bio !== "undefined") user.bio = bio.trim();
         if (typeof phone !== "undefined") user.phone = phone.trim();
 
         if (req.file) {
             let url;
-            if (req.file.path.startsWith("http")) {
+            if (req.file.path && req.file.path.startsWith("http")) {
                 url = req.file.path;
             } else {
                 url = "/uploads/" + req.file.filename;

@@ -6,8 +6,8 @@
             <a href="/listings" class="text-decoration-none text-secondary small">
                 <i class="fa-solid fa-arrow-left me-1"></i> Back to listings
             </a>
-            <h2 class="mt-2 mb-1">Airbnb your home</h2>
-            <p class="text-secondary small">List your unique space on WanderLust and start welcoming guests worldwide.</p>
+            <h2 class="mt-2 mb-1">Host your space</h2>
+            <p class="text-secondary small">List your unique accommodation on WanderLust and start welcoming travelers worldwide.</p>
         </div>
 
         <form method="POST" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
@@ -61,6 +61,69 @@
                 <div class="invalid-feedback">Please enter a detailed description.</div>
             </div>
 
+            <!-- Capacity & Room Specs -->
+            <div class="row g-3 mb-3">
+                <div class="col-6 col-md-3">
+                    <label for="guests" class="form-label fw-semibold small">Max Guests</label>
+                    <input type="number" name="listing[guests]" id="guests" value="4" min="1" max="25" class="form-control form-control-custom" required>
+                </div>
+                <div class="col-6 col-md-3">
+                    <label for="bedrooms" class="form-label fw-semibold small">Bedrooms</label>
+                    <input type="number" name="listing[bedrooms]" id="bedrooms" value="2" min="1" max="20" class="form-control form-control-custom" required>
+                </div>
+                <div class="col-6 col-md-3">
+                    <label for="beds" class="form-label fw-semibold small">Beds</label>
+                    <input type="number" name="listing[beds]" id="beds" value="2" min="1" max="30" class="form-control form-control-custom" required>
+                </div>
+                <div class="col-6 col-md-3">
+                    <label for="baths" class="form-label fw-semibold small">Bathrooms</label>
+                    <input type="number" name="listing[baths]" id="baths" value="2" min="1" max="15" class="form-control form-control-custom" required>
+                </div>
+            </div>
+
+            <!-- Amenities Selector -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Amenities Offered</label>
+                <div class="row row-cols-2 row-cols-md-3 g-2">
+                    <div class="col">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="listing[amenities]" value="Wifi" id="amenityWifi" checked>
+                            <label class="form-check-label small" for="amenityWifi">Fast Wifi</label>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="listing[amenities]" value="Kitchen" id="amenityKitchen" checked>
+                            <label class="form-check-label small" for="amenityKitchen">Equipped Kitchen</label>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="listing[amenities]" value="Air conditioning" id="amenityAC" checked>
+                            <label class="form-check-label small" for="amenityAC">Air conditioning</label>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="listing[amenities]" value="Free parking" id="amenityParking" checked>
+                            <label class="form-check-label small" for="amenityParking">Free parking</label>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="listing[amenities]" value="TV" id="amenityTV" checked>
+                            <label class="form-check-label small" for="amenityTV">Smart TV</label>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="listing[amenities]" value="Pet friendly" id="amenityPets">
+                            <label class="form-check-label small" for="amenityPets">Pet friendly</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Image Upload & Preview -->
             <div class="mb-4">
                 <label for="image" class="form-label fw-semibold">Property Image</label>
@@ -108,7 +171,7 @@
                             required
                         >
                     </div>
-                    <div class="invalid-feedback">Please provide a valid price.</div>
+                    <div class="invalid-feedback">Please provide a valid nightly price.</div>
                 </div>
 
                 <div class="col-md-4">
@@ -138,7 +201,7 @@
                 </div>
             </div>
 
-            <!-- Submit Button -->
+            <!-- Submit Buttons -->
             <div class="d-flex justify-content-end gap-2">
                 <a href="/listings" class="btn btn-outline-secondary rounded-pill px-4">Cancel</a>
                 <button class="btn btn-danger btn-auth-submit rounded-pill px-4" style="width: auto;">

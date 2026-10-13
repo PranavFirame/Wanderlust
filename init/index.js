@@ -25,25 +25,41 @@ const initDB = async () => {
     const admin = new User({
       _id: new mongoose.Types.ObjectId(ownerId),
       email: "admin@wanderlust.com",
-      username: "admin"
+      username: "admin",
+      role: "admin"
     });
     await User.register(admin, "admin123");
     console.log("Default admin owner created");
+  } else if (ownerUser.role !== "admin") {
+    ownerUser.role = "admin";
+    await ownerUser.save();
   }
 
-  await Listing.deleteMany({});
-  initData.data = initData.data.map((obj) => ({...obj, owner: ownerId}));
-  await Listing.insertMany(initData.data);
-  console.log("data was initialized");
+  const existingCount = await Listing.countDocuments();
+  if (existingCount === 0) {
+    const formattedData = initData.data.map((obj) => ({
+      ...obj,
+      owner: ownerId,
+      guests: obj.guests || 4,
+      bedrooms: obj.bedrooms || 2,
+      beds: obj.beds || 2,
+      baths: obj.baths || 2,
+      amenities: obj.amenities || ["Wifi", "Kitchen", "Air conditioning", "Free parking", "TV"]
+    }));
+    await Listing.insertMany(formattedData);
+    console.log("Database initialized with sample listings.");
+  } else {
+    console.log(`Database already has ${existingCount} listings. Preserving existing records.`);
+  }
 };
 
 main()
   .then(async () => {
-    console.log("connected to DB");
+    console.log("Connected to DB");
     await initDB();
     await mongoose.disconnect();
-    console.log("disconnected from DB");
+    console.log("Disconnected from DB");
   })
   .catch((err) => {
-    console.log(err);
+    console.error("DB Initialization Error:", err);
   });

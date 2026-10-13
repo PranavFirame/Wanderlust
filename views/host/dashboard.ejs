@@ -1,0 +1,258 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <h2 class="fw-bold mb-1">Host Dashboard</h2>
+            <p class="text-secondary small mb-0">Monitor your property performance, guest reservations, and booking revenue.</p>
+        </div>
+        <a href="/listings/new" class="btn btn-danger btn-auth-submit rounded-pill px-4 py-2" style="width: auto;">
+            <i class="fa-solid fa-plus me-1"></i> Add New Listing
+        </a>
+    </div>
+
+    <!-- 4 Key Performance Metrics Derived from Persisted Records -->
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-lg-3">
+            <div class="card border rounded-4 p-3 shadow-sm bg-light h-100">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-secondary small text-uppercase fw-bold" style="font-size: 0.72rem;">Active Listings</span>
+                        <h3 class="fw-bold my-1 text-dark"><%= totalListingsCount %></h3>
+                        <span class="text-muted small">Properties published</span>
+                    </div>
+                    <div class="rounded-circle bg-white p-3 shadow-sm text-primary">
+                        <i class="fa-solid fa-house-chimney fa-lg"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="card border rounded-4 p-3 shadow-sm bg-light h-100">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-secondary small text-uppercase fw-bold" style="font-size: 0.72rem;">Upcoming Stays</span>
+                        <h3 class="fw-bold my-1 text-success"><%= upcomingBookingsCount %></h3>
+                        <span class="text-muted small">Active reservations</span>
+                    </div>
+                    <div class="rounded-circle bg-white p-3 shadow-sm text-success">
+                        <i class="fa-solid fa-calendar-check fa-lg"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="card border rounded-4 p-3 shadow-sm bg-light h-100">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-secondary small text-uppercase fw-bold" style="font-size: 0.72rem;">Completed Stays</span>
+                        <h3 class="fw-bold my-1 text-dark"><%= completedBookingsCount %></h3>
+                        <span class="text-muted small">Past guest visits</span>
+                    </div>
+                    <div class="rounded-circle bg-white p-3 shadow-sm text-secondary">
+                        <i class="fa-solid fa-check-double fa-lg"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="card border rounded-4 p-3 shadow-sm bg-light h-100">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <span class="text-secondary small text-uppercase fw-bold" style="font-size: 0.72rem;">Total Revenue</span>
+                        <h3 class="fw-bold my-1 text-dark">&#8377;<%= totalRevenue.toLocaleString("en-IN") %></h3>
+                        <span class="text-muted small">From confirmed bookings</span>
+                    </div>
+                    <div class="rounded-circle bg-white p-3 shadow-sm text-warning">
+                        <i class="fa-solid fa-indian-rupee-sign fa-lg"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabs for Properties & Guest Bookings -->
+    <ul class="nav nav-pills mb-4 gap-2" id="hostTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active rounded-pill px-4 fw-semibold" id="properties-tab" data-bs-toggle="pill" data-bs-target="#properties" type="button" role="tab">
+                My Properties (<%= myListings.length %>)
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill px-4 fw-semibold" id="reservations-tab" data-bs-toggle="pill" data-bs-target="#reservations" type="button" role="tab">
+                Guest Reservations (<%= hostBookings.length %>)
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="hostTabContent">
+        <!-- 1. Properties Management -->
+        <div class="tab-pane fade show active" id="properties" role="tabpanel">
+            <% if (myListings && myListings.length > 0) { %>
+                <div class="card border rounded-4 shadow-sm overflow-hidden">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-3">Property</th>
+                                    <th>Category</th>
+                                    <th>Nightly Rate</th>
+                                    <th>Capacity</th>
+                                    <th>Reviews</th>
+                                    <th class="text-end pe-3">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% for (let listing of myListings) { 
+                                    let imgUrl = (listing.image && typeof listing.image === 'string' && listing.image.trim()) 
+                                        ? listing.image.trim() 
+                                        : (listing.image && listing.image.url ? listing.image.url : 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=150&q=60');
+                                %>
+                                    <tr>
+                                        <td class="ps-3">
+                                            <div class="d-flex align-items-center gap-3">
+                                                <img 
+                                                    src="<%= imgUrl %>" 
+                                                    alt="<%= listing.title %>" 
+                                                    class="rounded-3 shadow-sm object-fit-cover" 
+                                                    style="width: 50px; height: 50px;"
+                                                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=150&q=60';"
+                                                >
+                                                <div>
+                                                    <a href="/listings/<%= listing._id %>" class="fw-bold text-dark text-decoration-none d-block">
+                                                        <%= listing.title %>
+                                                    </a>
+                                                    <small class="text-secondary"><%= listing.location %>, <%= listing.country %></small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-light text-dark border"><%= listing.category %></span>
+                                        </td>
+                                        <td>
+                                            <strong>&#8377;<%= (listing.price || 0).toLocaleString("en-IN") %></strong>
+                                        </td>
+                                        <td>
+                                            <small class="text-secondary"><%= listing.guests || 4 %> guests</small>
+                                        </td>
+                                        <td>
+                                            <span class="small text-secondary">
+                                                <i class="fa-solid fa-star text-warning me-1"></i>
+                                                <%= (listing.reviews && listing.reviews.length) || 0 %>
+                                            </span>
+                                        </td>
+                                        <td class="text-end pe-3">
+                                            <div class="d-flex justify-content-end gap-2">
+                                                <a href="/listings/<%= listing._id %>" class="btn btn-sm btn-outline-secondary rounded-pill" title="View Listing">
+                                                    <i class="fa-regular fa-eye"></i>
+                                                </a>
+                                                <a href="/listings/<%= listing._id %>/edit" class="btn btn-sm btn-outline-dark rounded-pill" title="Edit Listing">
+                                                    <i class="fa-solid fa-pen"></i>
+                                                </a>
+                                                <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST" class="m-0" onsubmit="return confirm('Permanently delete this property?');">
+                                                    <button class="btn btn-sm btn-outline-danger rounded-pill" title="Delete Listing">
+                                                        <i class="fa-solid fa-trash-can"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                <% } %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            <% } else { %>
+                <div class="text-center py-5 bg-light rounded-4 border">
+                    <i class="fa-solid fa-house-chimney-window fa-3x text-muted mb-3"></i>
+                    <h5 class="fw-bold">No properties listed yet</h5>
+                    <p class="text-secondary small mb-3">Start hosting and reach travelers from around the globe.</p>
+                    <a href="/listings/new" class="btn btn-danger btn-auth-submit rounded-pill px-4 py-2" style="width: auto;">
+                        Publish Your First Stay
+                    </a>
+                </div>
+            <% } %>
+        </div>
+
+        <!-- 2. Guest Reservations Oversight -->
+        <div class="tab-pane fade" id="reservations" role="tabpanel">
+            <% if (hostBookings && hostBookings.length > 0) { %>
+                <div class="card border rounded-4 shadow-sm overflow-hidden">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-3">Guest</th>
+                                    <th>Listing</th>
+                                    <th>Check-in & Checkout</th>
+                                    <th>Guests & Nights</th>
+                                    <th>Payout Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% for (let b of hostBookings) { 
+                                    let guest = b.user || {};
+                                    let listing = b.listing || {};
+                                %>
+                                    <tr>
+                                        <td class="ps-3">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div class="user-avatar-circle" style="width: 32px; height: 32px; font-size: 0.8rem;">
+                                                    <%= (guest.username && guest.username.charAt(0).toUpperCase()) || 'G' %>
+                                                </div>
+                                                <div>
+                                                    <strong class="d-block small text-dark"><%= guest.name || ('@' + (guest.username || 'guest')) %></strong>
+                                                    <small class="text-muted"><%= guest.email || '' %></small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <a href="/listings/<%= listing._id %>" class="text-dark fw-semibold small text-decoration-none">
+                                                <%= listing.title || 'Property' %>
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <small class="d-block">
+                                                <%= new Date(b.checkIn).toLocaleDateString("en-US", { month: "short", day: "numeric" }) %>
+                                                &ndash;
+                                                <%= new Date(b.checkOut).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) %>
+                                            </small>
+                                        </td>
+                                        <td>
+                                            <small class="text-secondary">
+                                                <%= b.guests %> <%= b.guests === 1 ? 'guest' : 'guests' %> &middot; <%= b.totalNights %> <%= b.totalNights === 1 ? 'night' : 'nights' %>
+                                            </small>
+                                        </td>
+                                        <td>
+                                            <strong class="text-dark">&#8377;<%= (b.subtotal + (b.cleaningFee || 0)).toLocaleString("en-IN") %></strong>
+                                        </td>
+                                        <td>
+                                            <% if (b.status === 'confirmed') { %>
+                                                <span class="badge bg-success rounded-pill px-2 py-1">Confirmed</span>
+                                            <% } else if (b.status === 'completed') { %>
+                                                <span class="badge bg-secondary rounded-pill px-2 py-1">Completed</span>
+                                            <% } else { %>
+                                                <span class="badge bg-danger rounded-pill px-2 py-1">Cancelled</span>
+                                            <% } %>
+                                        </td>
+                                    </tr>
+                                <% } %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            <% } else { %>
+                <div class="text-center py-5 bg-light rounded-4 border">
+                    <i class="fa-solid fa-calendar-xmark fa-3x text-muted mb-3"></i>
+                    <h5 class="fw-bold">No guest reservations yet</h5>
+                    <p class="text-secondary small mb-0">Reservations made by guests for your properties will appear here.</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,107 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-4" style="max-width: 900px;">
+    <!-- Header -->
+    <div class="mb-4">
+        <span class="badge bg-light text-danger border px-3 py-2 rounded-pill fw-bold text-uppercase mb-2" style="font-size: 0.75rem; letter-spacing: 0.5px;">
+            Booking Flexibility
+        </span>
+        <h1 class="fw-bold display-6 mb-2">Cancellation Options &amp; Policies</h1>
+        <p class="text-secondary small">Everything you need to know about modifying or cancelling your Wanderlust reservation.</p>
+    </div>
+
+    <!-- Quick Action Card: Direct link to real reservation management workflow -->
+    <div class="card border rounded-4 p-4 bg-light shadow-sm mb-4">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div>
+                <h5 class="fw-bold mb-1">Need to cancel an active stay?</h5>
+                <p class="text-secondary small mb-0">You can cancel eligible reservations directly from your personal trips dashboard.</p>
+            </div>
+            <a href="/trips" class="btn btn-danger btn-auth-submit rounded-pill px-4 py-2" style="width: auto;">
+                <i class="fa-solid fa-suitcase-rolling me-1"></i> Go to My Trips
+            </a>
+        </div>
+    </div>
+
+    <!-- Step by Step Cancellation Guide -->
+    <div class="card border rounded-4 p-4 my-4 bg-white shadow-sm">
+        <h4 class="fw-bold mb-3">How to Cancel a Stay Step-by-Step</h4>
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="p-3 bg-light rounded-3 border h-100">
+                    <div class="text-danger fw-bold fs-5 mb-1">1</div>
+                    <strong class="d-block text-dark mb-1">Open Your Trips</strong>
+                    <p class="text-secondary small mb-0">Click your user profile menu in the upper-right corner and select <strong>My Trips</strong>.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3 bg-light rounded-3 border h-100">
+                    <div class="text-danger fw-bold fs-5 mb-1">2</div>
+                    <strong class="d-block text-dark mb-1">Locate Reservation</strong>
+                    <p class="text-secondary small mb-0">Under <em>Upcoming Stays</em>, find the property you wish to cancel and click <strong>Cancel Stay</strong>.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3 bg-light rounded-3 border h-100">
+                    <div class="text-danger fw-bold fs-5 mb-1">3</div>
+                    <strong class="d-block text-dark mb-1">Confirm Cancellation</strong>
+                    <p class="text-secondary small mb-0">Confirm the prompt. The dates are instantly released back to the calendar and your reservation status updates to Cancelled.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Standard Policy Tiers -->
+    <div class="my-4">
+        <h4 class="fw-bold mb-3">Understanding Cancellation Deadlines</h4>
+
+        <div class="row g-4">
+            <!-- Flexible Policy -->
+            <div class="col-md-6">
+                <div class="card border rounded-4 p-4 shadow-sm h-100 bg-white">
+                    <span class="badge bg-success rounded-pill px-3 py-1 align-self-start mb-2">Standard Flexible</span>
+                    <h5 class="fw-bold mb-2">Free Cancellation up to 48h Before Check-in</h5>
+                    <p class="text-secondary small leading-relaxed mb-0">
+                        For properties offering standard flexibility, guests who cancel at least 48 hours prior to the official check-in time receive a full refund of all accommodation charges, cleaning fees, and applicable taxes.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Late Cancellation Policy -->
+            <div class="col-md-6">
+                <div class="card border rounded-4 p-4 shadow-sm h-100 bg-white">
+                    <span class="badge bg-warning text-dark rounded-pill px-3 py-1 align-self-start mb-2">Late Cancellation</span>
+                    <h5 class="fw-bold mb-2">Cancellations Within 48h of Check-in</h5>
+                    <p class="text-secondary small leading-relaxed mb-0">
+                        Cancellations made within 48 hours of check-in may be subject to a first-night fee to compensate the host for reserved calendar dates. Cleaning fees for uncommenced stays are always fully refundable.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- What Happens When a Host Cancels -->
+    <div class="card border rounded-4 p-4 p-md-5 my-4 bg-white shadow-sm">
+        <h4 class="fw-bold mb-2 text-danger d-flex align-items-center gap-2">
+            <i class="fa-solid fa-handshake-slash"></i> What Happens If a Host Cancels?
+        </h4>
+        <p class="text-secondary small leading-relaxed mb-3">
+            Host cancellations disrupt travel plans, and Wanderlust takes them very seriously. If your host cancels a confirmed reservation:
+        </p>
+        <ul class="text-secondary small leading-relaxed mb-0">
+            <li class="mb-2"><strong>Full Immediate Refund:</strong> You will immediately receive a 100% refund of all fees paid.</li>
+            <li class="mb-2"><strong>Priority Rebooking Support:</strong> Our support team will assist you in locating another available stay of comparable quality.</li>
+            <li class="mb-2"><strong>Host Account Impact:</strong> Hosts who repeatedly cancel confirmed bookings incur automated penalties and risk account suspension.</li>
+        </ul>
+    </div>
+
+    <!-- Questions -->
+    <div class="alert alert-light border rounded-4 p-4 text-center my-4">
+        <h6 class="fw-bold mb-1">Have a special circumstance or travel emergency?</h6>
+        <p class="text-secondary small mb-3">Our support team is on standby to help with unexpected travel disruptions.</p>
+        <a href="mailto:support@wanderlust.com?subject=Cancellation%20Assistance" class="btn btn-outline-dark btn-sm rounded-pill px-4 py-2">
+            Contact Support Desk
+        </a>
+    </div>
+</div>

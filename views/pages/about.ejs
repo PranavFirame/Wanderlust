@@ -1,0 +1,102 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-4">
+    <!-- Header -->
+    <div class="row justify-content-center text-center my-4">
+        <div class="col-lg-8">
+            <span class="badge bg-light text-danger border px-3 py-2 rounded-pill fw-bold text-uppercase mb-2" style="font-size: 0.75rem; letter-spacing: 0.5px;">
+                About Wanderlust
+            </span>
+            <h1 class="fw-bold display-5 mb-3">Connecting travelers with spaces to remember</h1>
+            <p class="lead text-secondary">
+                Wanderlust is a travel accommodation marketplace designed to make finding, booking, and hosting distinctive homes transparent, dependable, and enjoyable.
+            </p>
+        </div>
+    </div>
+
+    <!-- Mission & Purpose -->
+    <div class="row g-4 align-items-center my-4">
+        <div class="col-md-6">
+            <div class="pe-md-4">
+                <span class="text-danger fw-bold text-uppercase small" style="letter-spacing: 0.5px;">Our Purpose</span>
+                <h3 class="fw-bold mb-3">A thoughtful approach to travel accommodations</h3>
+                <p class="text-secondary leading-relaxed">
+                    We believe travel should be about genuine discovery—waking up in a place with character, immersing yourself in a neighborhood, and feeling comfortable from the moment you arrive. Wanderlust was created to bridge the gap between travelers seeking authentic local accommodations and property hosts who take pride in offering welcoming environments.
+                </p>
+                <p class="text-secondary leading-relaxed">
+                    Whether it's a coastal beach cottage, a secluded mountain chalet, or a functional downtown apartment, our marketplace provides intuitive search, verified pricing, and straightforward reservation management.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="rounded-4 overflow-hidden shadow-sm">
+                <img 
+                    src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80" 
+                    alt="Welcoming accommodation interior" 
+                    class="w-100 object-fit-cover" 
+                    style="height: 380px;"
+                >
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Values -->
+    <div class="my-5 py-4 border-top">
+        <div class="text-center mb-5">
+            <h3 class="fw-bold">The Values That Guide Our Platform</h3>
+            <p class="text-secondary small">What we focus on every single day to serve guests and hosts alike.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card border rounded-4 p-4 shadow-sm h-100 bg-light">
+                    <div class="text-danger fs-3 mb-3">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Pricing Transparency</h5>
+                    <p class="text-secondary small mb-0">
+                        We calculate all costs upfront—including cleaning fees, service fees, and applicable taxes—so you never encounter surprising totals at checkout.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border rounded-4 p-4 shadow-sm h-100 bg-light">
+                    <div class="text-danger fs-3 mb-3">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Authentic Reviews</h5>
+                    <p class="text-secondary small mb-0">
+                        Every star rating and written review on Wanderlust is derived directly from persisted feedback submitted by registered travelers who booked the space.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border rounded-4 p-4 shadow-sm h-100 bg-light">
+                    <div class="text-danger fs-3 mb-3">
+                        <i class="fa-solid fa-heart-circle-check"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Empowering Hosts</h5>
+                    <p class="text-secondary small mb-0">
+                        We provide property owners with tools to set transparent nightly rates, manage booking availability, and build rewarding hosting relationships.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to action -->
+    <div class="bg-light border rounded-4 p-4 p-md-5 text-center my-4">
+        <h3 class="fw-bold mb-2">Ready to explore?</h3>
+        <p class="text-secondary small mb-4">Browse our collection of verified listings or start welcoming travelers to your own space.</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="/listings" class="btn btn-dark rounded-pill px-4 py-2 fw-semibold">
+                Browse Stays
+            </a>
+            <a href="/listings/new" class="btn btn-danger btn-auth-submit rounded-pill px-4 py-2" style="width: auto;">
+                Host Your Space
+            </a>
+        </div>
+    </div>
+</div>

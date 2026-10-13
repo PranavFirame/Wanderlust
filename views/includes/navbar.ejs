@@ -1,7 +1,7 @@
 <nav class="navbar navbar-expand-md navbar-custom sticky-top">
   <div class="container-fluid px-md-4">
     <!-- Brand Logo -->
-    <a class="brand-logo" href="/listings">
+    <a class="brand-logo" href="/">
       <i class="fa-solid fa-compass"></i>
       <span class="brand-name">wanderlust</span>
     </a>
@@ -24,9 +24,17 @@
 
     <!-- Right Side Actions -->
     <div class="d-flex align-items-center gap-2">
+      <!-- Host CTA link -->
       <a class="host-home-link d-none d-sm-inline-block" href="/listings/new">
-        Airbnb your home
+        Host your space
       </a>
+
+      <!-- Direct Wishlist Icon Button for Logged-In Users -->
+      <% if (currUser) { %>
+        <a href="/wishlist" class="btn btn-outline-light border text-dark rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;" title="Wishlist">
+          <i class="fa-regular fa-heart text-danger"></i>
+        </a>
+      <% } %>
 
       <!-- User Menu Dropdown -->
       <div class="dropdown">
@@ -58,10 +66,44 @@
             <li class="px-3 py-2 border-bottom">
               <span class="d-block text-muted" style="font-size: 0.75rem;">Signed in as</span>
               <span class="fw-bold text-dark">@<%= currUser.username %></span>
+              <% if (isAdmin) { %>
+                <span class="badge bg-danger ms-1" style="font-size: 0.65rem;">Admin</span>
+              <% } %>
             </li>
-            <li><a class="dropdown-item" href="/profile"><i class="fa-solid fa-id-badge me-2 text-secondary"></i>Account & Profile</a></li>
-            <li><a class="dropdown-item" href="/listings"><i class="fa-solid fa-compass me-2 text-secondary"></i>Explore Listings</a></li>
-            <li><a class="dropdown-item" href="/listings/new"><i class="fa-solid fa-plus-circle me-2 text-secondary"></i>Airbnb your home</a></li>
+            <li>
+              <a class="dropdown-item" href="/trips">
+                <i class="fa-solid fa-suitcase-rolling me-2 text-primary"></i>My Trips & Bookings
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="/wishlist">
+                <i class="fa-solid fa-heart me-2 text-danger"></i>Wishlist / Saved
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="/host/dashboard">
+                <i class="fa-solid fa-chart-line me-2 text-success"></i>Host Dashboard
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="/profile">
+                <i class="fa-solid fa-id-badge me-2 text-secondary"></i>Account & Profile
+              </a>
+            </li>
+            <% if (isAdmin) { %>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <a class="dropdown-item text-danger fw-semibold" href="/admin/dashboard">
+                  <i class="fa-solid fa-gauge-high me-2"></i>Admin Dashboard
+                </a>
+              </li>
+            <% } %>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <a class="dropdown-item" href="/listings/new">
+                <i class="fa-solid fa-plus-circle me-2 text-secondary"></i>Host your space
+              </a>
+            </li>
             <li><hr class="dropdown-divider"></li>
             <li>
               <a class="dropdown-item text-danger fw-semibold" href="/logout">
@@ -82,7 +124,7 @@
             <li><hr class="dropdown-divider"></li>
             <li>
               <a class="dropdown-item" href="/listings/new">
-                <i class="fa-solid fa-house-chimney me-2 text-secondary"></i>Airbnb your home
+                <i class="fa-solid fa-house-chimney me-2 text-secondary"></i>Host your space
               </a>
             </li>
           <% } %>
@@ -91,7 +133,7 @@
     </div>
   </div>
 
-  <!-- Mobile Search Bar (underneath on small devices) -->
+  <!-- Mobile Search Bar -->
   <div class="d-flex d-md-none w-100 mt-2 px-2">
     <form class="search-pill-container w-100" role="search" action="/listings" method="GET">
       <input

@@ -1,0 +1,255 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <h2 class="fw-bold mb-1">My Trips & Reservations</h2>
+            <p class="text-secondary small mb-0">View and manage your upcoming stays, travel history, and booking receipts.</p>
+        </div>
+        <a href="/listings" class="btn btn-dark rounded-pill px-4 py-2 btn-sm fw-semibold">
+            <i class="fa-solid fa-compass me-1"></i> Explore More Stays
+        </a>
+    </div>
+
+    <!-- Navigation Tabs for Trips -->
+    <ul class="nav nav-pills mb-4 gap-2" id="tripsTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active rounded-pill px-4 fw-semibold" id="upcoming-tab" data-bs-toggle="pill" data-bs-target="#upcoming" type="button" role="tab">
+                Upcoming Stays
+                <span class="badge bg-light text-dark ms-1"><%= upcomingBookings.length %></span>
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill px-4 fw-semibold" id="past-tab" data-bs-toggle="pill" data-bs-target="#past" type="button" role="tab">
+                Past Stays
+                <span class="badge bg-light text-dark ms-1"><%= pastBookings.length %></span>
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill px-4 fw-semibold" id="cancelled-tab" data-bs-toggle="pill" data-bs-target="#cancelled" type="button" role="tab">
+                Cancelled
+                <span class="badge bg-light text-dark ms-1"><%= cancelledBookings.length %></span>
+            </button>
+        </li>
+    </ul>
+
+    <!-- Tab Contents -->
+    <div class="tab-content" id="tripsTabContent">
+        <!-- 1. Upcoming Stays -->
+        <div class="tab-pane fade show active" id="upcoming" role="tabpanel">
+            <% if (upcomingBookings && upcomingBookings.length > 0) { %>
+                <div class="row row-cols-1 row-cols-md-2 g-4">
+                    <% for(let booking of upcomingBookings) { 
+                        let listing = booking.listing || {};
+                        let imgUrl = (listing.image && typeof listing.image === 'string' && listing.image.trim()) 
+                            ? listing.image.trim() 
+                            : (listing.image && listing.image.url ? listing.image.url : 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=60');
+                    %>
+                        <div class="col">
+                            <div class="card border rounded-4 shadow-sm overflow-hidden h-100">
+                                <div class="row g-0 h-100">
+                                    <div class="col-sm-5 position-relative">
+                                        <img 
+                                            src="<%= imgUrl %>" 
+                                            alt="<%= listing.title || 'Property' %>" 
+                                            class="w-100 h-100 object-fit-cover" 
+                                            style="min-height: 200px;"
+                                            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=60';"
+                                        >
+                                        <span class="badge bg-success position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill shadow-sm">
+                                            Confirmed
+                                        </span>
+                                    </div>
+                                    <div class="col-sm-7 p-3 d-flex flex-direction-column justify-content-between">
+                                        <div>
+                                            <h5 class="fw-bold mb-1 text-truncate">
+                                                <%= listing.title || 'Booked Property' %>
+                                            </h5>
+                                            <p class="text-secondary small mb-2">
+                                                <i class="fa-solid fa-location-dot me-1 text-danger"></i>
+                                                <%= listing.location %>, <%= listing.country %>
+                                            </p>
+
+                                            <div class="bg-light p-2 rounded-3 small mb-2">
+                                                <div class="d-flex justify-content-between mb-1">
+                                                    <span class="text-secondary">Dates:</span>
+                                                    <strong>
+                                                        <%= new Date(booking.checkIn).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) %>
+                                                        &ndash;
+                                                        <%= new Date(booking.checkOut).toLocaleDateString("en-US", { month: "short", day: "numeric" }) %>
+                                                    </strong>
+                                                </div>
+                                                <div class="d-flex justify-content-between mb-1">
+                                                    <span class="text-secondary">Guests & Nights:</span>
+                                                    <span><%= booking.guests %> <%= booking.guests === 1 ? 'guest' : 'guests' %> &middot; <%= booking.totalNights %> <%= booking.totalNights === 1 ? 'night' : 'nights' %></span>
+                                                </div>
+                                                <div class="d-flex justify-content-between">
+                                                    <span class="text-secondary">Total Paid:</span>
+                                                    <strong class="text-dark">&#8377;<%= (booking.totalPrice || 0).toLocaleString("en-IN") %></strong>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex gap-2 mt-2 pt-2 border-top">
+                                            <% if (listing._id) { %>
+                                                <a href="/listings/<%= listing._id %>" class="btn btn-outline-dark btn-sm rounded-pill flex-grow-1">
+                                                    View Stay
+                                                </a>
+                                            <% } %>
+                                            <form action="/bookings/<%= booking._id %>/cancel" method="POST" class="m-0" onsubmit="return confirm('Are you sure you want to cancel this reservation?');">
+                                                <button class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                                                    Cancel Stay
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+            <% } else { %>
+                <div class="text-center py-5 bg-light rounded-4 border">
+                    <i class="fa-solid fa-suitcase-rolling fa-3x text-muted mb-3"></i>
+                    <h5 class="fw-bold">No upcoming stays booked</h5>
+                    <p class="text-secondary small mb-3">Time to pack your bags and discover your next adventure!</p>
+                    <a href="/listings" class="btn btn-danger btn-auth-submit rounded-pill px-4 py-2" style="width: auto;">
+                        Start Searching
+                    </a>
+                </div>
+            <% } %>
+        </div>
+
+        <!-- 2. Past Stays -->
+        <div class="tab-pane fade" id="past" role="tabpanel">
+            <% if (pastBookings && pastBookings.length > 0) { %>
+                <div class="row row-cols-1 row-cols-md-2 g-4">
+                    <% for(let booking of pastBookings) { 
+                        let listing = booking.listing || {};
+                        let imgUrl = (listing.image && typeof listing.image === 'string' && listing.image.trim()) 
+                            ? listing.image.trim() 
+                            : (listing.image && listing.image.url ? listing.image.url : 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=60');
+                    %>
+                        <div class="col">
+                            <div class="card border rounded-4 shadow-sm overflow-hidden h-100">
+                                <div class="row g-0 h-100">
+                                    <div class="col-sm-5 position-relative">
+                                        <img 
+                                            src="<%= imgUrl %>" 
+                                            alt="<%= listing.title || 'Property' %>" 
+                                            class="w-100 h-100 object-fit-cover" 
+                                            style="min-height: 180px;"
+                                            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=60';"
+                                        >
+                                        <span class="badge bg-secondary position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill shadow-sm">
+                                            Completed
+                                        </span>
+                                    </div>
+                                    <div class="col-sm-7 p-3 d-flex flex-direction-column justify-content-between">
+                                        <div>
+                                            <h5 class="fw-bold mb-1 text-truncate">
+                                                <%= listing.title || 'Property' %>
+                                            </h5>
+                                            <p class="text-secondary small mb-2">
+                                                <i class="fa-solid fa-location-dot me-1 text-secondary"></i>
+                                                <%= listing.location %>, <%= listing.country %>
+                                            </p>
+                                            <p class="text-secondary small mb-1">
+                                                Stayed: 
+                                                <%= new Date(booking.checkIn).toLocaleDateString("en-US", { month: "short", day: "numeric" }) %>
+                                                &ndash;
+                                                <%= new Date(booking.checkOut).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) %>
+                                            </p>
+                                            <p class="small text-dark fw-bold mb-0">
+                                                Total: &#8377;<%= (booking.totalPrice || 0).toLocaleString("en-IN") %>
+                                            </p>
+                                        </div>
+                                        <div class="mt-3 pt-2 border-top">
+                                            <% if (listing._id) { %>
+                                                <a href="/listings/<%= listing._id %>" class="btn btn-outline-dark btn-sm rounded-pill w-100">
+                                                    Book Again or Review
+                                                </a>
+                                            <% } %>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+            <% } else { %>
+                <div class="text-center py-5 bg-light rounded-4 border">
+                    <i class="fa-solid fa-clock-rotate-left fa-3x text-muted mb-3"></i>
+                    <h5 class="fw-bold">No past stays yet</h5>
+                    <p class="text-secondary small mb-0">Once you complete a trip, your travel history will be archived here.</p>
+                </div>
+            <% } %>
+        </div>
+
+        <!-- 3. Cancelled Bookings -->
+        <div class="tab-pane fade" id="cancelled" role="tabpanel">
+            <% if (cancelledBookings && cancelledBookings.length > 0) { %>
+                <div class="row row-cols-1 row-cols-md-2 g-4">
+                    <% for(let booking of cancelledBookings) { 
+                        let listing = booking.listing || {};
+                        let imgUrl = (listing.image && typeof listing.image === 'string' && listing.image.trim()) 
+                            ? listing.image.trim() 
+                            : (listing.image && listing.image.url ? listing.image.url : 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=60');
+                    %>
+                        <div class="col">
+                            <div class="card border rounded-4 shadow-sm overflow-hidden h-100 opacity-75">
+                                <div class="row g-0 h-100">
+                                    <div class="col-sm-5 position-relative">
+                                        <img 
+                                            src="<%= imgUrl %>" 
+                                            alt="<%= listing.title || 'Property' %>" 
+                                            class="w-100 h-100 object-fit-cover" 
+                                            style="min-height: 180px; filter: grayscale(40%);"
+                                            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=60';"
+                                        >
+                                        <span class="badge bg-danger position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill shadow-sm">
+                                            Cancelled
+                                        </span>
+                                    </div>
+                                    <div class="col-sm-7 p-3 d-flex flex-direction-column justify-content-between">
+                                        <div>
+                                            <h5 class="fw-bold mb-1 text-truncate">
+                                                <%= listing.title || 'Property' %>
+                                            </h5>
+                                            <p class="text-secondary small mb-2">
+                                                <i class="fa-solid fa-location-dot me-1 text-secondary"></i>
+                                                <%= listing.location %>, <%= listing.country %>
+                                            </p>
+                                            <p class="text-secondary small mb-1">
+                                                Dates: 
+                                                <%= new Date(booking.checkIn).toLocaleDateString("en-US", { month: "short", day: "numeric" }) %>
+                                                &ndash;
+                                                <%= new Date(booking.checkOut).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) %>
+                                            </p>
+                                            <p class="small text-muted mb-0">
+                                                Booking amount: &#8377;<%= (booking.totalPrice || 0).toLocaleString("en-IN") %>
+                                            </p>
+                                        </div>
+                                        <div class="mt-3 pt-2 border-top">
+                                            <% if (listing._id) { %>
+                                                <a href="/listings/<%= listing._id %>" class="btn btn-outline-secondary btn-sm rounded-pill w-100">
+                                                    View Property
+                                                </a>
+                                            <% } %>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+            <% } else { %>
+                <div class="text-center py-5 bg-light rounded-4 border">
+                    <i class="fa-solid fa-circle-check fa-3x text-muted mb-3"></i>
+                    <h5 class="fw-bold">No cancelled reservations</h5>
+                    <p class="text-secondary small mb-0">You don't have any cancelled trips.</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>

@@ -6,10 +6,13 @@ const userSchema = new Schema({
     email: {
         type: String,
         required: true,
+        trim: true,
+        lowercase: true,
     },
     name: {
         type: String,
         default: "",
+        trim: true,
     },
     avatar: {
         url: {
@@ -21,10 +24,27 @@ const userSchema = new Schema({
     bio: {
         type: String,
         default: "",
+        trim: true,
     },
     phone: {
         type: String,
         default: "",
+        trim: true,
+    },
+    role: {
+        type: String,
+        enum: ["user", "host", "admin"],
+        default: "user",
+    },
+    wishlist: [
+        {
+            type: Schema.Types.ObjectId,
+            ref: "Listing",
+        }
+    ],
+    createdAt: {
+        type: Date,
+        default: Date.now,
     }
 });
 

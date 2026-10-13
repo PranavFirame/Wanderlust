@@ -5,11 +5,16 @@
     <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
         <div>
             <h2 class="fw-bold mb-1">Account & Profile Settings</h2>
-            <p class="text-secondary small mb-0">Manage your personal details, profile picture, password, and listings.</p>
+            <p class="text-secondary small mb-0">Manage your profile details, avatar, password, and accommodation listings.</p>
         </div>
-        <a href="/listings/new" class="btn btn-outline-dark rounded-pill px-3 py-2 btn-sm">
-            <i class="fa-solid fa-plus me-1"></i> Add New Listing
-        </a>
+        <div class="d-flex gap-2">
+            <a href="/trips" class="btn btn-outline-dark rounded-pill px-3 py-2 btn-sm">
+                <i class="fa-solid fa-suitcase-rolling me-1"></i> My Trips
+            </a>
+            <a href="/listings/new" class="btn btn-danger btn-auth-submit rounded-pill px-3 py-2 btn-sm" style="width: auto;">
+                <i class="fa-solid fa-plus me-1"></i> Add New Listing
+            </a>
+        </div>
     </div>
 
     <div class="row g-4">
@@ -78,7 +83,7 @@
                                 name="name" 
                                 id="name" 
                                 class="form-control form-control-custom" 
-                                placeholder="e.g. John Doe"
+                                placeholder="e.g. Alex Johnson"
                                 value="<%= user.name || '' %>"
                             >
                         </div>
@@ -103,7 +108,7 @@
                             id="bio" 
                             rows="3" 
                             class="form-control form-control-custom" 
-                            placeholder="Tell hosts and guests a little about yourself, hobbies, or travel philosophy..."
+                            placeholder="Tell hosts and travelers a little about yourself, hobbies, or travel philosophy..."
                         ><%= user.bio || '' %></textarea>
                     </div>
 
@@ -172,27 +177,55 @@
             </div>
         </div>
 
-        <!-- Right Column: My Listings & Quick Info -->
+        <!-- Right Column: Account Summary, Quick Stats, & My Listings -->
         <div class="col-lg-5">
             <!-- Account Summary Card -->
             <div class="card border rounded-4 p-4 shadow-sm mb-4 bg-light">
-                <div class="d-flex align-items-center gap-3">
+                <div class="d-flex align-items-center gap-3 mb-3">
                     <% if (user.avatar && user.avatar.url) { %>
-                        <img src="<%= user.avatar.url %>" class="rounded-circle shadow-sm" style="width: 55px; height: 55px; object-fit: cover;">
+                        <img src="<%= user.avatar.url %>" class="rounded-circle shadow-sm" style="width: 60px; height: 60px; object-fit: cover;">
                     <% } else { %>
-                        <div class="user-avatar-circle" style="width: 55px; height: 55px; font-size: 1.4rem;">
+                        <div class="user-avatar-circle" style="width: 60px; height: 60px; font-size: 1.5rem;">
                             <%= user.username.charAt(0).toUpperCase() %>
                         </div>
                     <% } %>
                     <div>
-                        <h6 class="fw-bold mb-0"><%= user.name || user.username %></h6>
-                        <span class="badge bg-danger rounded-pill">Host Member</span>
-                        <p class="text-secondary small mb-0 mt-1"><i class="fa-solid fa-envelope me-1"></i><%= user.email %></p>
+                        <h5 class="fw-bold mb-0"><%= user.name || user.username %></h5>
+                        <p class="text-secondary small mb-1"><i class="fa-solid fa-envelope me-1"></i><%= user.email %></p>
+                        <% if (user.role === 'admin' || user.username === 'admin') { %>
+                            <span class="badge bg-danger rounded-pill">Administrator</span>
+                        <% } else if (userListings.length > 0) { %>
+                            <span class="badge bg-success rounded-pill">Active Host</span>
+                        <% } else { %>
+                            <span class="badge bg-secondary rounded-pill">Member</span>
+                        <% } %>
+                    </div>
+                </div>
+
+                <!-- Fast Nav Links -->
+                <div class="row g-2 pt-2 border-top text-center">
+                    <div class="col-4">
+                        <a href="/trips" class="text-decoration-none d-block p-2 bg-white rounded-3 border">
+                            <strong class="d-block text-dark"><%= userBookingsCount || 0 %></strong>
+                            <small class="text-secondary" style="font-size: 0.72rem;">Trips</small>
+                        </a>
+                    </div>
+                    <div class="col-4">
+                        <a href="/wishlist" class="text-decoration-none d-block p-2 bg-white rounded-3 border">
+                            <strong class="d-block text-dark"><%= userWishlistCount || 0 %></strong>
+                            <small class="text-secondary" style="font-size: 0.72rem;">Saved</small>
+                        </a>
+                    </div>
+                    <div class="col-4">
+                        <a href="/host/dashboard" class="text-decoration-none d-block p-2 bg-white rounded-3 border">
+                            <strong class="d-block text-dark"><%= userListings.length %></strong>
+                            <small class="text-secondary" style="font-size: 0.72rem;">Hosted</small>
+                        </a>
                     </div>
                 </div>
             </div>
 
-            <!-- User Listings Management -->
+            <!-- User Listings Management Card -->
             <div class="card border rounded-4 p-4 shadow-sm">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="fw-bold m-0 d-flex align-items-center gap-2">
@@ -203,18 +236,23 @@
 
                 <% if (userListings && userListings.length > 0) { %>
                     <div class="list-group list-group-flush">
-                        <% for (let listing of userListings) { %>
+                        <% for (let listing of userListings) { 
+                            let imgUrl = (listing.image && typeof listing.image === 'string' && listing.image.trim()) 
+                                ? listing.image.trim() 
+                                : (listing.image && listing.image.url ? listing.image.url : 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=150&q=60');
+                        %>
                             <div class="list-group-item px-0 py-3 d-flex align-items-center justify-content-between gap-3">
                                 <div class="d-flex align-items-center gap-3 overflow-hidden">
                                     <img 
-                                        src="<%= (listing.image && typeof listing.image === 'string' && listing.image.trim()) ? listing.image.trim() : (listing.image && listing.image.url ? listing.image.url : 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=150&q=60') %>" 
+                                        src="<%= imgUrl %>" 
                                         alt="<%= listing.title %>" 
-                                        class="rounded-3" 
-                                        style="width: 60px; height: 60px; object-fit: cover; flex-shrink: 0;"
+                                        class="rounded-3 object-fit-cover flex-shrink-0" 
+                                        style="width: 55px; height: 55px;"
+                                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=150&q=60';"
                                     >
                                     <div class="overflow-hidden">
                                         <h6 class="fw-bold text-truncate mb-0" style="font-size: 0.92rem;"><%= listing.title %></h6>
-                                        <span class="text-secondary small d-block">&#8377;<%= listing.price.toLocaleString("en-IN") %> / night</span>
+                                        <span class="text-secondary small d-block">&#8377;<%= (listing.price || 0).toLocaleString("en-IN") %> / night</span>
                                         <span class="text-muted small"><%= listing.location %>, <%= listing.country %></span>
                                     </div>
                                 </div>
@@ -233,7 +271,7 @@
                     <div class="text-center py-4">
                         <i class="fa-solid fa-house-laptop text-muted fa-2x mb-2"></i>
                         <p class="text-secondary small mb-3">You haven't published any listings yet.</p>
-                        <a href="/listings/new" class="btn btn-sm btn-dark rounded-pill px-3">List Your Space</a>
+                        <a href="/listings/new" class="btn btn-sm btn-dark rounded-pill px-3">Host Your Space</a>
                     </div>
                 <% } %>
             </div>

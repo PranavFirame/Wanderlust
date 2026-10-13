@@ -1,0 +1,105 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-4">
+    <!-- Header -->
+    <div class="row justify-content-center text-center my-4">
+        <div class="col-lg-8">
+            <span class="badge bg-light text-danger border px-3 py-2 rounded-pill fw-bold text-uppercase mb-2" style="font-size: 0.75rem; letter-spacing: 0.5px;">
+                Press &amp; Media
+            </span>
+            <h1 class="fw-bold display-5 mb-3">Wanderlust Newsroom</h1>
+            <p class="lead text-secondary">
+                Official announcements, feature releases, product updates, and media resources directly from the Wanderlust team.
+            </p>
+        </div>
+    </div>
+
+    <!-- Media Kit & Press Inquiries Card -->
+    <div class="card border rounded-4 p-4 shadow-sm bg-light my-4">
+        <div class="row align-items-center g-3">
+            <div class="col-md-8">
+                <h5 class="fw-bold mb-1">Media &amp; Editorial Inquiries</h5>
+                <p class="text-secondary small mb-0">
+                    For press questions, interview requests, product overviews, or brand assets, please reach out directly to our communications team.
+                </p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="mailto:press@wanderlust.com?subject=Media%20Inquiry%20-%20Wanderlust" class="btn btn-dark rounded-pill px-4 py-2 small fw-semibold">
+                    <i class="fa-solid fa-envelope me-1"></i> press@wanderlust.com
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Official Platform Announcements -->
+    <div class="my-5 py-2">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+            <div>
+                <h3 class="fw-bold mb-1">Product &amp; Platform Announcements</h3>
+                <p class="text-secondary small mb-0">Recent updates on platform capabilities and release milestones.</p>
+            </div>
+            <span class="badge bg-light text-dark border rounded-pill px-3 py-2">Latest Updates</span>
+        </div>
+
+        <div class="row g-4">
+            <!-- Real Update 1: Booking Engine & Concurrency -->
+            <div class="col-md-6">
+                <div class="card border rounded-4 p-4 shadow-sm h-100 bg-white">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-danger text-white rounded-pill" style="font-size: 0.72rem;">Release</span>
+                        <small class="text-muted">October 2026</small>
+                    </div>
+                    <h5 class="fw-bold mb-2">Wanderlust Unveils Concurrency-Safe Reservation Engine</h5>
+                    <p class="text-secondary small leading-relaxed mb-3">
+                        Wanderlust has rolled out a full server-side reservation framework with automated date-overlap prevention, multi-night pricing calculators, and integrated traveler trip management dashboards.
+                    </p>
+                    <a href="/listings" class="text-danger fw-semibold small text-decoration-none">
+                        Explore updated booking experience <i class="fa-solid fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Real Update 2: Real Ratings System -->
+            <div class="col-md-6">
+                <div class="card border rounded-4 p-4 shadow-sm h-100 bg-white">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-primary text-white rounded-pill" style="font-size: 0.72rem;">Platform</span>
+                        <small class="text-muted">October 2026</small>
+                    </div>
+                    <h5 class="fw-bold mb-2">Verified Review Rating Calculations Implemented Across Stays</h5>
+                    <p class="text-secondary small leading-relaxed mb-3">
+                        To reinforce traveler trust and marketplace integrity, all property cards and detail pages now compute star ratings strictly from persisted, verified guest reviews, eliminating arbitrary formulas.
+                    </p>
+                    <a href="/about" class="text-danger fw-semibold small text-decoration-none">
+                        Learn more about our standards <i class="fa-solid fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Brand Assets Section -->
+    <div class="card border rounded-4 p-4 p-md-5 my-4 bg-white shadow-sm">
+        <h4 class="fw-bold mb-2">Brand Guidelines &amp; Visual Identity</h4>
+        <p class="text-secondary small mb-4" style="max-width: 680px;">
+            The Wanderlust name, compass brandmark, and primary coral gradient represent our commitment to quality travel experiences. When referencing Wanderlust in news articles, please preserve our exact logo geometry and official styling.
+        </p>
+
+        <div class="d-flex align-items-center gap-4 flex-wrap">
+            <div class="d-flex align-items-center gap-2 p-3 bg-light rounded-3 border">
+                <i class="fa-solid fa-compass text-danger fa-2x"></i>
+                <div>
+                    <strong class="d-block text-dark">Primary Brandmark</strong>
+                    <small class="text-secondary">#ff385c &middot; Vector SVG</small>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-2 p-3 bg-light rounded-3 border">
+                <div style="width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #ff385c 0%, #e61e4d 50%, #d70466 100%);"></div>
+                <div>
+                    <strong class="d-block text-dark">Wanderlust Coral Gradient</strong>
+                    <small class="text-secondary">#ff385c &rarr; #d70466</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

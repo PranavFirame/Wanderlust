@@ -1,0 +1,88 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <h2 class="fw-bold mb-1">My Wishlist</h2>
+            <p class="text-secondary small mb-0">Saved properties and dream destinations for your upcoming getaways.</p>
+        </div>
+        <span class="badge bg-secondary rounded-pill px-3 py-2">
+            <%= (savedListings && savedListings.length) || 0 %> Saved <%= (savedListings && savedListings.length === 1) ? 'Property' : 'Properties' %>
+        </span>
+    </div>
+
+    <% if (savedListings && savedListings.length > 0) { %>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 mt-1">
+            <% for (let listing of savedListings) { 
+                let rawPrice = listing.price || 0;
+                let stats = listing.ratingStats || { average: null, count: 0, display: "New" };
+                let imgUrl = (listing.image && typeof listing.image === 'string' && listing.image.trim()) 
+                    ? listing.image.trim() 
+                    : (listing.image && listing.image.url ? listing.image.url : 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=60');
+            %>
+                <div class="col">
+                    <div class="modern-listing-card">
+                        <!-- Remove from Wishlist Form -->
+                        <form action="/wishlist/<%= listing._id %>" method="POST" class="position-absolute top-0 end-0 m-2 z-3">
+                            <button type="submit" class="wishlist-btn active" title="Remove from wishlist">
+                                <i class="fa-solid fa-heart text-danger"></i>
+                            </button>
+                        </form>
+
+                        <% if (listing.category) { %>
+                            <span class="card-badge"><%= listing.category %></span>
+                        <% } %>
+
+                        <a href="/listings/<%= listing._id %>" class="listing-link">
+                            <div class="card-img-wrapper">
+                                <img 
+                                    src="<%= imgUrl %>" 
+                                    alt="<%= listing.title %>" 
+                                    loading="lazy"
+                                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=60';"
+                                >
+                            </div>
+
+                            <div class="card-info">
+                                <div class="card-title-row">
+                                    <h6 class="card-listing-title" title="<%= listing.title %>"><%= listing.title %></h6>
+                                    <span class="card-rating-badge">
+                                        <% if (stats.average !== null) { %>
+                                            <i class="fa-solid fa-star text-dark"></i>
+                                            <span><%= stats.average %></span>
+                                        <% } else { %>
+                                            <span class="badge bg-light text-secondary border fw-normal" style="font-size: 0.72rem;">New</span>
+                                        <% } %>
+                                    </span>
+                                </div>
+
+                                <p class="card-location-sub">
+                                    <i class="fa-solid fa-location-dot me-1 text-secondary" style="font-size: 0.75rem;"></i>
+                                    <%= listing.location %>, <%= listing.country %>
+                                </p>
+
+                                <p class="card-price-row">
+                                    <span class="card-price-num">&#8377;<%= rawPrice.toLocaleString("en-IN") %></span> / night
+                                </p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+    <% } else { %>
+        <!-- Empty State -->
+        <div class="text-center py-5 bg-light rounded-4 border my-4">
+            <div class="mb-3">
+                <i class="fa-regular fa-heart fa-3x text-muted"></i>
+            </div>
+            <h4 class="fw-bold">Your wishlist is empty</h4>
+            <p class="text-secondary small mb-3" style="max-width: 440px; margin: 0 auto;">
+                As you search, tap the heart icon on any stay to save your favorite accommodations here.
+            </p>
+            <a href="/listings" class="btn btn-dark rounded-pill px-4 py-2 fw-semibold">
+                Find Stays to Save
+            </a>
+        </div>
+    <% } %>
+</div>

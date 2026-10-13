@@ -1,0 +1,63 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-4">
+    <!-- Header -->
+    <div class="row justify-content-center text-center my-4">
+        <div class="col-lg-8">
+            <span class="badge bg-light text-danger border px-3 py-2 rounded-pill fw-bold text-uppercase mb-2" style="font-size: 0.75rem; letter-spacing: 0.5px;">
+                Editorial &amp; Guides
+            </span>
+            <h1 class="fw-bold display-5 mb-3">Wanderlust Travel Stories</h1>
+            <p class="lead text-secondary">
+                Curated travel guides, destination insights, and practical accommodation tips to help you make the most of every stay.
+            </p>
+        </div>
+    </div>
+
+    <!-- Stories Grid -->
+    <div class="row row-cols-1 row-cols-md-3 g-4 my-4">
+        <% for(let story of stories) { %>
+            <div class="col">
+                <div class="card border rounded-4 shadow-sm overflow-hidden h-100 story-card-editorial">
+                    <a href="/stories/<%= story.slug %>" class="text-decoration-none">
+                        <img 
+                            src="<%= story.image %>" 
+                            alt="<%= story.title %>" 
+                            class="card-img-top object-fit-cover" 
+                            style="height: 220px;"
+                        >
+                    </a>
+                    <div class="card-body p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-light text-dark border"><%= story.category %></span>
+                                <small class="text-muted"><%= story.readTime %></small>
+                            </div>
+                            <h5 class="fw-bold mb-2">
+                                <a href="/stories/<%= story.slug %>" class="text-dark text-decoration-none">
+                                    <%= story.title %>
+                                </a>
+                            </h5>
+                            <p class="text-secondary small leading-relaxed mb-3"><%= story.summary %></p>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                            <small class="text-muted"><%= story.date %></small>
+                            <a href="/stories/<%= story.slug %>" class="text-danger fw-bold small text-decoration-none">
+                                Read Guide <i class="fa-solid fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+    </div>
+
+    <!-- Reader Note -->
+    <div class="alert alert-light border rounded-4 p-4 text-center my-4">
+        <i class="fa-regular fa-compass text-danger fa-2x mb-2"></i>
+        <h5 class="fw-bold mb-1">Authentic Travel Inspiration</h5>
+        <p class="text-secondary small mb-0" style="max-width: 600px; margin: 0 auto;">
+            Our travel stories provide actionable advice on booking properties, respecting local neighborhoods, and discovering memorable destinations.
+        </p>
+    </div>
+</div>

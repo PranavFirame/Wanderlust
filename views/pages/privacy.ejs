@@ -1,0 +1,104 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-4" style="max-width: 920px;">
+    <!-- Header -->
+    <div class="mb-4">
+        <span class="badge bg-light text-danger border px-3 py-2 rounded-pill fw-bold text-uppercase mb-2" style="font-size: 0.75rem; letter-spacing: 0.5px;">
+            Legal &amp; Transparency
+        </span>
+        <h1 class="fw-bold display-6 mb-2">Privacy Policy</h1>
+        <p class="text-secondary small">Last Updated: October 2026 &middot; Wanderlust Accommodation Platform</p>
+    </div>
+
+    <div class="alert alert-light border rounded-4 p-3 mb-4 small text-secondary">
+        <i class="fa-solid fa-circle-info text-primary me-2"></i>
+        This Privacy Policy outlines how Wanderlust collects, uses, and safeguards information when you register an account, book an accommodation, list a property, or browse our site.
+    </div>
+
+    <!-- Policy Content Sections -->
+    <div class="privacy-sections">
+        <!-- 1. Information Collected -->
+        <section class="mb-4 pb-3 border-bottom">
+            <h4 class="fw-bold mb-3">1. Information We Collect</h4>
+            <p class="text-secondary leading-relaxed">
+                We collect personal information necessary to deliver our accommodation marketplace services, authenticate user sessions, and process reservations:
+            </p>
+            <ul class="text-secondary leading-relaxed">
+                <li><strong>Account &amp; Profile Data:</strong> When registering on Wanderlust, we collect your username, email address, display name, optional phone number, bio, and profile avatar.</li>
+                <li><strong>Property Listing Data:</strong> When you host a space, we store listing titles, descriptions, property category, nightly rates, location coordinates, amenities, and uploaded property imagery.</li>
+                <li><strong>Reservation Information:</strong> When booking a stay, we record check-in and checkout dates, guest count, calculated subtotal and taxes, booking status, and optional special requests.</li>
+                <li><strong>Reviews &amp; Ratings:</strong> We persist star ratings and commentary submitted by verified guests for specific accommodations.</li>
+            </ul>
+        </section>
+
+        <!-- 2. How We Use Information -->
+        <section class="mb-4 pb-3 border-bottom">
+            <h4 class="fw-bold mb-3">2. How We Use Your Information</h4>
+            <p class="text-secondary leading-relaxed">
+                Your data is utilized strictly for marketplace operations:
+            </p>
+            <ul class="text-secondary leading-relaxed">
+                <li>To authenticate your identity via secure session management and Passport.js.</li>
+                <li>To enable guests to reserve dates and prevent overlapping concurrent bookings.</li>
+                <li>To allow hosts to view upcoming guest reservations and track accommodation earnings.</li>
+                <li>To calculate transparent price breakdowns including taxes and fees.</li>
+                <li>To display verified guest reviews and calculate genuine property ratings.</li>
+            </ul>
+        </section>
+
+        <!-- 3. Cookies and Session Storage -->
+        <section class="mb-4 pb-3 border-bottom">
+            <h4 class="fw-bold mb-3">3. Cookies &amp; Session Management</h4>
+            <p class="text-secondary leading-relaxed">
+                Wanderlust employs HTTP-only session cookies managed securely via Express-Session and MongoDB session storage (`connect-mongo`). These cookies maintain your authentication status for up to 7 days and protect against session hijacking. We do not use third-party behavioral advertising trackers.
+            </p>
+        </section>
+
+        <!-- 4. Data Sharing & Third-Party Service Providers -->
+        <section class="mb-4 pb-3 border-bottom">
+            <h4 class="fw-bold mb-3">4. Service Providers &amp; Third Parties</h4>
+            <p class="text-secondary leading-relaxed">
+                We share data only with infrastructure providers directly required for hosting and operating the platform:
+            </p>
+            <ul class="text-secondary leading-relaxed">
+                <li><strong>Database Infrastructure:</strong> MongoDB Atlas for durable data storage.</li>
+                <li><strong>Cloud Storage:</strong> Cloudinary / local storage for property and avatar media files.</li>
+                <li><strong>Mapping Services:</strong> Leaflet and OpenStreetMap for displaying property location pins.</li>
+                <li><strong>Hosting Environment:</strong> Render for application server hosting.</li>
+            </ul>
+        </section>
+
+        <!-- 5. Data Retention & Security -->
+        <section class="mb-4 pb-3 border-bottom">
+            <h4 class="fw-bold mb-3">5. Data Retention &amp; Security Practices</h4>
+            <p class="text-secondary leading-relaxed">
+                We implement industry-standard security practices, including salted password hashing (`passport-local-mongoose` with crypto hashing), input validation with Joi, and role-based server-side authorization checks. While we take every reasonable measure to protect user data, no Internet transmission is 100% impenetrable.
+            </p>
+        </section>
+
+        <!-- 6. User Rights -->
+        <section class="mb-4 pb-3 border-bottom">
+            <h4 class="fw-bold mb-3">6. Your Rights &amp; Choices</h4>
+            <p class="text-secondary leading-relaxed">
+                You maintain control over your personal data:
+            </p>
+            <ul class="text-secondary leading-relaxed">
+                <li>You can inspect and update your email, display name, phone, bio, and avatar at any time via your <a href="/profile" class="text-dark fw-semibold">Profile Settings</a>.</li>
+                <li>You can update your account password at any time.</li>
+                <li>You can request account deletion or data removal by contacting our administrator.</li>
+            </ul>
+        </section>
+
+        <!-- 7. Contact Information -->
+        <section class="mb-4">
+            <h4 class="fw-bold mb-3">7. Privacy Inquiries</h4>
+            <p class="text-secondary leading-relaxed">
+                If you have questions regarding this Privacy Policy or wish to submit a data inquiry, please contact our administrator at:
+            </p>
+            <div class="p-3 bg-light rounded-3 border">
+                <strong>Wanderlust Privacy Team</strong><br>
+                Email: <a href="mailto:privacy@wanderlust.com" class="text-danger fw-semibold">privacy@wanderlust.com</a>
+            </div>
+        </section>
+    </div>
+</div>

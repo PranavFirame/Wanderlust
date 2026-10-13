@@ -1,5 +1,63 @@
 <% layout("/layouts/boilerplate") %>
 
+<!-- Optional Hero Banner for Explore Discovery (shown when no specific search is active) -->
+<% if (!searchQuery && (!activeCategory || activeCategory === 'All') && !minPrice && !maxPrice) { %>
+    <div class="hero-banner-custom mb-4 mt-2">
+        <div class="hero-banner-content">
+            <span class="badge bg-white text-danger fw-bold px-3 py-2 rounded-pill shadow-sm mb-2 text-uppercase" style="letter-spacing: 0.8px; font-size: 0.72rem;">
+                <i class="fa-solid fa-sparkles me-1 text-danger"></i> Handpicked Accommodations
+            </span>
+            <h1 class="hero-banner-title">Find your next unforgettable stay</h1>
+            <p class="hero-banner-subtitle">Explore beachfront retreats, mountain hideaways, historic villas, and luxury city escapes.</p>
+            
+            <div class="hero-quick-search shadow-lg">
+                <form action="/listings" method="GET" class="row g-2 align-items-center">
+                    <div class="col-12 col-md-5">
+                        <div class="hero-input-group">
+                            <i class="fa-solid fa-location-dot text-danger"></i>
+                            <div>
+                                <label>Destination</label>
+                                <input type="text" name="search" placeholder="Where do you want to go?" value="<%= searchQuery || '' %>">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="hero-input-group">
+                            <i class="fa-solid fa-tag text-secondary"></i>
+                            <div>
+                                <label>Category</label>
+                                <select name="category" class="hero-select">
+                                    <option value="All">All Categories</option>
+                                    <option value="Beachfront">Beachfront</option>
+                                    <option value="Mountains">Mountains</option>
+                                    <option value="Iconic Cities">Iconic Cities</option>
+                                    <option value="Castles">Castles</option>
+                                    <option value="Amazing pools">Amazing pools</option>
+                                    <option value="Trending">Trending</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <div class="hero-input-group">
+                            <i class="fa-solid fa-users text-secondary"></i>
+                            <div>
+                                <label>Guests</label>
+                                <input type="number" name="guests" min="1" max="16" placeholder="Guests" value="<%= guestCount || '' %>">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-2">
+                        <button type="submit" class="hero-search-btn w-100">
+                            <i class="fa-solid fa-magnifying-glass me-1"></i> Search
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+<% } %>
+
 <!-- Category Filters Bar & Controls -->
 <div class="filters-bar">
     <button id="scrollLeftBtn" class="filter-scroll-arrow" style="display: none;" title="Scroll Left">
@@ -8,58 +66,58 @@
 
     <div class="filters-wrapper">
         <div id="filters">
-            <div class="filter-item <%= (!activeCategory || activeCategory === 'All') ? 'active' : '' %>" data-filter="All">
+            <a href="/listings?category=All<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" class="filter-item <%= (!activeCategory || activeCategory === 'All') ? 'active' : '' %>">
                 <i class="fa-solid fa-globe"></i>
                 <span>All</span>
-            </div>
-            <div class="filter-item <%= activeCategory === 'Trending' ? 'active' : '' %>" data-filter="Trending">
+            </a>
+            <a href="/listings?category=Trending<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" class="filter-item <%= activeCategory === 'Trending' ? 'active' : '' %>">
                 <i class="fa-solid fa-fire"></i>
                 <span>Trending</span>
-            </div>
-            <div class="filter-item <%= activeCategory === 'Beachfront' ? 'active' : '' %>" data-filter="Beachfront">
+            </a>
+            <a href="/listings?category=Beachfront<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" class="filter-item <%= activeCategory === 'Beachfront' ? 'active' : '' %>">
                 <i class="fa-solid fa-umbrella-beach"></i>
                 <span>Beachfront</span>
-            </div>
-            <div class="filter-item <%= activeCategory === 'Rooms' ? 'active' : '' %>" data-filter="Rooms">
+            </a>
+            <a href="/listings?category=Rooms<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" class="filter-item <%= activeCategory === 'Rooms' ? 'active' : '' %>">
                 <i class="fa-solid fa-bed"></i>
                 <span>Rooms</span>
-            </div>
-            <div class="filter-item <%= activeCategory === 'Iconic Cities' ? 'active' : '' %>" data-filter="Iconic Cities">
+            </a>
+            <a href="/listings?category=Iconic Cities<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" class="filter-item <%= activeCategory === 'Iconic Cities' ? 'active' : '' %>">
                 <i class="fa-solid fa-city"></i>
                 <span>Cities</span>
-            </div>
-            <div class="filter-item <%= activeCategory === 'Mountains' ? 'active' : '' %>" data-filter="Mountains">
+            </a>
+            <a href="/listings?category=Mountains<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" class="filter-item <%= activeCategory === 'Mountains' ? 'active' : '' %>">
                 <i class="fa-solid fa-mountain"></i>
                 <span>Mountains</span>
-            </div>
-            <div class="filter-item <%= activeCategory === 'Castles' ? 'active' : '' %>" data-filter="Castles">
+            </a>
+            <a href="/listings?category=Castles<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" class="filter-item <%= activeCategory === 'Castles' ? 'active' : '' %>">
                 <i class="fa-brands fa-fort-awesome"></i>
                 <span>Castles</span>
-            </div>
-            <div class="filter-item <%= activeCategory === 'Amazing pools' ? 'active' : '' %>" data-filter="Amazing pools">
+            </a>
+            <a href="/listings?category=Amazing pools<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" class="filter-item <%= activeCategory === 'Amazing pools' ? 'active' : '' %>">
                 <i class="fa-solid fa-person-swimming"></i>
                 <span>Pools</span>
-            </div>
-            <div class="filter-item <%= activeCategory === 'Camping' ? 'active' : '' %>" data-filter="Camping">
+            </a>
+            <a href="/listings?category=Camping<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" class="filter-item <%= activeCategory === 'Camping' ? 'active' : '' %>">
                 <i class="fa-solid fa-campground"></i>
                 <span>Camping</span>
-            </div>
-            <div class="filter-item <%= activeCategory === 'Farms' ? 'active' : '' %>" data-filter="Farms">
+            </a>
+            <a href="/listings?category=Farms<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" class="filter-item <%= activeCategory === 'Farms' ? 'active' : '' %>">
                 <i class="fa-solid fa-cow"></i>
                 <span>Farms</span>
-            </div>
-            <div class="filter-item <%= activeCategory === 'Arctic' ? 'active' : '' %>" data-filter="Arctic">
+            </a>
+            <a href="/listings?category=Arctic<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" class="filter-item <%= activeCategory === 'Arctic' ? 'active' : '' %>">
                 <i class="fa-regular fa-snowflake"></i>
                 <span>Arctic</span>
-            </div>
-            <div class="filter-item <%= activeCategory === 'Domes' ? 'active' : '' %>" data-filter="Domes">
+            </a>
+            <a href="/listings?category=Domes<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" class="filter-item <%= activeCategory === 'Domes' ? 'active' : '' %>">
                 <i class="fa-solid fa-igloo"></i>
                 <span>Domes</span>
-            </div>
-            <div class="filter-item <%= activeCategory === 'Boats' ? 'active' : '' %>" data-filter="Boats">
+            </a>
+            <a href="/listings?category=Boats<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" class="filter-item <%= activeCategory === 'Boats' ? 'active' : '' %>">
                 <i class="fa-solid fa-ship"></i>
                 <span>Boats</span>
-            </div>
+            </a>
         </div>
     </div>
 
@@ -67,88 +125,189 @@
         <i class="fa-solid fa-chevron-right"></i>
     </button>
 
-    <!-- Tax Switch Toggle -->
-    <div class="tax-toggle-box d-none d-lg-flex">
-        <div class="form-check form-switch m-0 d-flex align-items-center gap-2">
-            <input class="form-check-input" type="checkbox" role="switch" id="taxSwitch">
-            <label class="form-check-label" for="taxSwitch">Display total after taxes</label>
-        </div>              
+    <!-- Filters Dialog Trigger & Tax Switch Toggle -->
+    <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <button class="btn btn-outline-dark rounded-pill btn-sm px-3 d-flex align-items-center gap-2" type="button" data-bs-toggle="collapse" data-bs-target="#advancedFilterPanel" aria-expanded="false" aria-controls="advancedFilterPanel">
+            <i class="fa-solid fa-sliders"></i>
+            <span>Filters</span>
+            <% if (minPrice || maxPrice || guestCount || sortBy) { %>
+                <span class="badge bg-danger rounded-pill" style="font-size: 0.65rem;">Active</span>
+            <% } %>
+        </button>
+
+        <div class="tax-toggle-box d-none d-lg-flex">
+            <div class="form-check form-switch m-0 d-flex align-items-center gap-2">
+                <input class="form-check-input" type="checkbox" role="switch" id="taxSwitch">
+                <label class="form-check-label" for="taxSwitch">Display total after taxes</label>
+            </div>              
+        </div>
     </div>
 </div>
 
-<!-- Search Notification if Query Applied -->
-<% if (typeof searchQuery !== 'undefined' && searchQuery) { %>
-    <div class="d-flex justify-content-between align-items-center mt-3 mb-2 px-1">
-        <p class="text-secondary m-0">Showing results for <strong>"<%= searchQuery %>"</strong></p>
-        <a href="/listings" class="btn btn-sm btn-outline-secondary rounded-pill px-3">Clear Search</a>
-    </div>
-<% } %>
+<!-- Collapsible Advanced Filter Panel -->
+<div class="collapse <%= (minPrice || maxPrice || guestCount || sortBy) ? 'show' : '' %> mb-3" id="advancedFilterPanel">
+    <div class="card border rounded-4 p-3 shadow-sm bg-light mt-2">
+        <form action="/listings" method="GET" class="row g-3 align-items-end">
+            <!-- Retain current search query and category -->
+            <% if (searchQuery) { %>
+                <input type="hidden" name="search" value="<%= searchQuery %>">
+            <% } %>
+            <% if (activeCategory && activeCategory !== 'All') { %>
+                <input type="hidden" name="category" value="<%= activeCategory %>">
+            <% } %>
 
-<!-- Listings Grid -->
-<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 mt-1" id="listingsContainer">
-    <% for(let listing of allListings) { 
-        let rawPrice = listing.price || 0;
-        let taxPrice = Math.round(rawPrice * 1.18);
-    %>
-        <div class="col listing-item" data-category="<%= listing.category %>" data-title="<%= listing.title %>" data-location="<%= listing.location %>">
-            <div class="modern-listing-card">
-                <!-- Heart / Wishlist Button -->
-                <button class="wishlist-btn" data-id="<%= listing._id %>" onclick="toggleWishlist(event, '<%= listing._id %>')" title="Save to favorites">
-                    <i class="fa-solid fa-heart"></i>
+            <div class="col-md-3 col-sm-6">
+                <label class="form-label fw-bold small text-secondary mb-1">Min Price (&#8377;)</label>
+                <input type="number" name="minPrice" class="form-control form-control-sm rounded-3" placeholder="Min price" value="<%= minPrice || '' %>" min="0">
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <label class="form-label fw-bold small text-secondary mb-1">Max Price (&#8377;)</label>
+                <input type="number" name="maxPrice" class="form-control form-control-sm rounded-3" placeholder="Max price" value="<%= maxPrice || '' %>" min="0">
+            </div>
+
+            <div class="col-md-2 col-sm-6">
+                <label class="form-label fw-bold small text-secondary mb-1">Min Guests</label>
+                <input type="number" name="guests" class="form-control form-control-sm rounded-3" placeholder="Guests" value="<%= guestCount || '' %>" min="1">
+            </div>
+
+            <div class="col-md-2 col-sm-6">
+                <label class="form-label fw-bold small text-secondary mb-1">Sort By</label>
+                <select name="sort" class="form-select form-select-sm rounded-3">
+                    <option value="" <%= !sortBy ? 'selected' : '' %>>Recommended</option>
+                    <option value="price_asc" <%= sortBy === 'price_asc' ? 'selected' : '' %>>Price: Low to High</option>
+                    <option value="price_desc" <%= sortBy === 'price_desc' ? 'selected' : '' %>>Price: High to Low</option>
+                    <option value="rating" <%= sortBy === 'rating' ? 'selected' : '' %>>Top Rated</option>
+                    <option value="newest" <%= sortBy === 'newest' ? 'selected' : '' %>>Newest Stays</option>
+                </select>
+            </div>
+
+            <div class="col-md-2 col-12 d-flex gap-2">
+                <button type="submit" class="btn btn-dark btn-sm rounded-pill w-100 fw-semibold">
+                    Apply
                 </button>
-
-                <!-- Category Badge -->
-                <% if (listing.category) { %>
-                    <span class="card-badge"><%= listing.category %></span>
-                <% } %>
-
-                <a href="/listings/<%= listing._id %>" class="listing-link">
-                    <div class="card-img-wrapper">
-                        <img 
-                            src="<%= (listing.image && typeof listing.image === 'string' && listing.image.trim()) ? listing.image.trim() : (listing.image && listing.image.url ? listing.image.url : 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=60') %>" 
-                            alt="<%= listing.title %>" 
-                            loading="lazy"
-                        >
-                    </div>
-
-                    <div class="card-info">
-                        <div class="card-title-row">
-                            <h6 class="card-listing-title"><%= listing.title %></h6>
-                            <span class="card-rating-badge">
-                                <i class="fa-solid fa-star"></i>
-                                <%= (4.8 + ((listing.title.length % 3) * 0.08)).toFixed(2) %>
-                            </span>
-                        </div>
-
-                        <p class="card-location-sub">
-                            <i class="fa-solid fa-location-dot me-1 text-secondary" style="font-size: 0.75rem;"></i>
-                            <%= listing.location %>, <%= listing.country %>
-                        </p>
-
-                        <p class="card-price-row">
-                            <span class="base-price">
-                                <span class="card-price-num">&#8377;<%= rawPrice.toLocaleString("en-IN") %></span> / night
-                            </span>
-                            <span class="tax-price d-none">
-                                <span class="card-price-num">&#8377;<%= taxPrice.toLocaleString("en-IN") %></span> total after tax
-                            </span>
-                        </p>
-                    </div>
+                <a href="/listings" class="btn btn-outline-secondary btn-sm rounded-pill px-3" title="Clear Filters">
+                    Reset
                 </a>
             </div>
+        </form>
+    </div>
+</div>
+
+<!-- Active Filter Status & Results Counter -->
+<div class="d-flex justify-content-between align-items-center mt-3 mb-2 px-1 flex-wrap gap-2">
+    <div>
+        <span class="text-secondary small">
+            <% if (allListings.length === 1) { %>
+                Showing <strong>1 stay</strong>
+            <% } else { %>
+                Showing <strong><%= allListings.length %> stays</strong>
+            <% } %>
+            <% if (activeCategory && activeCategory !== 'All') { %>
+                in <strong><%= activeCategory %></strong>
+            <% } %>
+            <% if (searchQuery) { %>
+                matching <strong>"<%= searchQuery %>"</strong>
+            <% } %>
+        </span>
+    </div>
+
+    <% if (searchQuery || (activeCategory && activeCategory !== 'All') || minPrice || maxPrice || guestCount || sortBy) { %>
+        <div>
+            <a href="/listings" class="btn btn-sm btn-outline-secondary rounded-pill px-3" style="font-size: 0.8rem;">
+                <i class="fa-solid fa-xmark me-1"></i> Clear All Filters
+            </a>
         </div>
     <% } %>
 </div>
 
-<!-- Empty State -->
-<div id="emptyState" class="text-center py-5 <%= allListings.length === 0 ? '' : 'd-none' %>">
-    <div class="mb-3">
-        <i class="fa-regular fa-compass fa-3x text-muted"></i>
+<!-- Listings Grid -->
+<% if (allListings && allListings.length > 0) { %>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 mt-1" id="listingsContainer">
+        <% for (let listing of allListings) { 
+            let rawPrice = listing.price || 0;
+            let taxPrice = Math.round(rawPrice * 1.18);
+            let isFav = userWishlist && userWishlist.includes(listing._id.toString());
+            let stats = listing.ratingStats || { average: null, count: 0, display: "New" };
+            let imgUrl = (listing.image && typeof listing.image === 'string' && listing.image.trim()) 
+                ? listing.image.trim() 
+                : (listing.image && listing.image.url ? listing.image.url : 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=60');
+        %>
+            <div class="col listing-item" data-category="<%= listing.category %>" data-title="<%= listing.title %>" data-location="<%= listing.location %>">
+                <div class="modern-listing-card">
+                    <!-- Wishlist Heart Button -->
+                    <button 
+                        class="wishlist-btn <%= isFav ? 'active' : '' %>" 
+                        data-id="<%= listing._id %>" 
+                        onclick="toggleWishlist(event, '<%= listing._id %>')" 
+                        title="Save to favorites"
+                    >
+                        <i class="fa-solid fa-heart"></i>
+                    </button>
+
+                    <!-- Category Badge -->
+                    <% if (listing.category) { %>
+                        <span class="card-badge"><%= listing.category %></span>
+                    <% } %>
+
+                    <a href="/listings/<%= listing._id %>" class="listing-link">
+                        <div class="card-img-wrapper">
+                            <img 
+                                src="<%= imgUrl %>" 
+                                alt="<%= listing.title %>" 
+                                loading="lazy"
+                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=60';"
+                            >
+                        </div>
+
+                        <div class="card-info">
+                            <div class="card-title-row">
+                                <h6 class="card-listing-title" title="<%= listing.title %>"><%= listing.title %></h6>
+                                <span class="card-rating-badge">
+                                    <% if (stats.average !== null) { %>
+                                        <i class="fa-solid fa-star text-dark"></i>
+                                        <span><%= stats.average %></span>
+                                        <span class="text-secondary small" style="font-size: 0.75rem;">(<%= stats.count %>)</span>
+                                    <% } else { %>
+                                        <span class="badge bg-light text-secondary border fw-normal" style="font-size: 0.72rem;">New</span>
+                                    <% } %>
+                                </span>
+                            </div>
+
+                            <p class="card-location-sub">
+                                <i class="fa-solid fa-location-dot me-1 text-secondary" style="font-size: 0.75rem;"></i>
+                                <%= listing.location %>, <%= listing.country %>
+                            </p>
+
+                            <p class="card-price-row">
+                                <span class="base-price">
+                                    <span class="card-price-num">&#8377;<%= rawPrice.toLocaleString("en-IN") %></span> / night
+                                </span>
+                                <span class="tax-price d-none">
+                                    <span class="card-price-num">&#8377;<%= taxPrice.toLocaleString("en-IN") %></span> total after tax
+                                </span>
+                            </p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        <% } %>
     </div>
-    <h4 class="fw-bold">No exact matches found</h4>
-    <p class="text-secondary">Try changing or clearing some of your filters or searching for another destination.</p>
-    <a href="/listings" class="btn btn-dark rounded-pill px-4 py-2 mt-2">Reset All Filters</a>
-</div>
+<% } else { %>
+    <!-- Empty State: ONLY shown when zero matching results -->
+    <div id="emptyState" class="text-center py-5 my-4">
+        <div class="mb-3">
+            <i class="fa-regular fa-compass fa-3x text-muted"></i>
+        </div>
+        <h4 class="fw-bold">No exact matches found</h4>
+        <p class="text-secondary" style="max-width: 480px; margin: 0 auto;">
+            We couldn't find any stays matching your filters. Try adjusting your search destination, clearing price constraints, or selecting another category.
+        </p>
+        <a href="/listings" class="btn btn-dark rounded-pill px-4 py-2 mt-3 fw-semibold">
+            <i class="fa-solid fa-rotate-left me-1"></i> Reset All Filters
+        </a>
+    </div>
+<% } %>
 
 <script>
     // Tax Toggle Handler
@@ -174,7 +333,7 @@
     const scrollRightBtn = document.getElementById('scrollRightBtn');
 
     function updateScrollArrows() {
-        if (!filtersContainer) return;
+        if (!filtersContainer || !scrollLeftBtn || !scrollRightBtn) return;
         const scrollLeft = filtersContainer.scrollLeft;
         const maxScroll = filtersContainer.scrollWidth - filtersContainer.clientWidth;
 
@@ -182,7 +341,7 @@
         scrollRightBtn.style.display = scrollLeft < (maxScroll - 10) ? 'flex' : 'none';
     }
 
-    if (filtersContainer) {
+    if (filtersContainer && scrollRightBtn && scrollLeftBtn) {
         filtersContainer.addEventListener('scroll', updateScrollArrows);
         window.addEventListener('resize', updateScrollArrows);
         setTimeout(updateScrollArrows, 300);
@@ -196,72 +355,46 @@
         });
     }
 
-    // Interactive Client-Side Category Filtering
-    const filterItems = document.querySelectorAll('.filter-item');
-    const listingItems = document.querySelectorAll('.listing-item');
-    const emptyState = document.getElementById('emptyState');
-
-    filterItems.forEach(item => {
-        item.addEventListener('click', () => {
-            const targetCategory = item.getAttribute('data-filter');
-
-            filterItems.forEach(f => f.classList.remove('active'));
-            item.classList.add('active');
-
-            let visibleCount = 0;
-            listingItems.forEach(card => {
-                const itemCategory = card.getAttribute('data-category');
-                if (targetCategory === 'All' || itemCategory === targetCategory) {
-                    card.style.display = 'block';
-                    visibleCount++;
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-
-            if (emptyState) {
-                if (visibleCount === 0) {
-                    emptyState.classList.remove('d-none');
-                } else {
-                    emptyState.classList.add('d-none');
-                }
-            }
-        });
-    });
-
-    // Wishlist (Favorites) LocalStorage persistence
-    function getFavorites() {
-        try {
-            return JSON.parse(localStorage.getItem('wanderlust_favs') || '[]');
-        } catch(e) {
-            return [];
-        }
-    }
-
-    function toggleWishlist(e, id) {
+    // Asynchronous Wishlist Toggle
+    async function toggleWishlist(e, id) {
         e.preventDefault();
         e.stopPropagation();
         const btn = e.currentTarget;
-        let favs = getFavorites();
-        
-        if (favs.includes(id)) {
-            favs = favs.filter(item => item !== id);
-            btn.classList.remove('active');
-        } else {
-            favs.push(id);
-            btn.classList.add('active');
-        }
-        localStorage.setItem('wanderlust_favs', JSON.stringify(favs));
-    }
 
-    // Initialize Favorites on load
-    document.addEventListener('DOMContentLoaded', () => {
-        const favs = getFavorites();
-        document.querySelectorAll('.wishlist-btn').forEach(btn => {
-            const id = btn.getAttribute('data-id');
+        try {
+            const res = await fetch(`/wishlist/${id}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                }
+            });
+
+            if (res.redirected || res.status === 401) {
+                // If user is not authenticated, navigate to login
+                window.location.href = '/login';
+                return;
+            }
+
+            const data = await res.json();
+            if (data && data.success) {
+                if (data.isFavorited) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            }
+        } catch (err) {
+            // Fallback for offline or non-logged-in local cache
+            let favs = JSON.parse(localStorage.getItem('wanderlust_favs') || '[]');
             if (favs.includes(id)) {
+                favs = favs.filter(i => i !== id);
+                btn.classList.remove('active');
+            } else {
+                favs.push(id);
                 btn.classList.add('active');
             }
-        });
-    });
+            localStorage.setItem('wanderlust_favs', JSON.stringify(favs));
+        }
+    }
 </script>

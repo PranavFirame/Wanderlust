@@ -1,0 +1,57 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-4" style="max-width: 860px;">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb" style="font-size: 0.85rem;">
+            <li class="breadcrumb-item"><a href="/" class="text-secondary text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item"><a href="/stories" class="text-secondary text-decoration-none">Stories</a></li>
+            <li class="breadcrumb-item active text-dark fw-semibold" aria-current="page"><%= story.title %></li>
+        </ol>
+    </nav>
+
+    <!-- Article Header -->
+    <div class="mb-4">
+        <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="badge bg-danger rounded-pill px-3 py-1"><%= story.category %></span>
+            <span class="text-muted small">&middot;</span>
+            <span class="text-secondary small"><%= story.readTime %></span>
+            <span class="text-muted small">&middot;</span>
+            <span class="text-secondary small"><%= story.date %></span>
+        </div>
+        <h1 class="fw-bold display-6 mb-3"><%= story.title %></h1>
+        <p class="lead text-secondary"><%= story.summary %></p>
+    </div>
+
+    <!-- Hero Image -->
+    <div class="rounded-4 overflow-hidden shadow-sm mb-5">
+        <img src="<%= story.image %>" alt="<%= story.title %>" class="w-100 object-fit-cover" style="max-height: 440px;">
+    </div>
+
+    <!-- Article Body -->
+    <div class="article-content leading-relaxed text-dark" style="font-size: 1.05rem; line-height: 1.8;">
+        <%- story.content %>
+    </div>
+
+    <hr class="my-5">
+
+    <!-- More Stories Section -->
+    <div class="mb-4">
+        <h4 class="fw-bold mb-3">More Travel Stories</h4>
+        <div class="row row-cols-1 row-cols-md-2 g-3">
+            <% for(let s of otherStories) { %>
+                <div class="col">
+                    <div class="card border rounded-4 p-3 shadow-sm h-100 bg-light">
+                        <span class="badge bg-white text-dark border align-self-start mb-2"><%= s.category %></span>
+                        <h6 class="fw-bold mb-1">
+                            <a href="/stories/<%= s.slug %>" class="text-dark text-decoration-none">
+                                <%= s.title %>
+                            </a>
+                        </h6>
+                        <small class="text-secondary"><%= s.summary %></small>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>
