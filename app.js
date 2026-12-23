@@ -126,4 +126,22 @@ app.use((err, req, res, next) => {
 const port = process.env.PORT || 8080;
 app.listen(port, () => {
     console.log(`Server is listening on port ${port}`);
+
+    // Keep Render free-tier web service awake by pinging its public /health endpoint every 10 minutes
+    const externalUrl = process.env.RENDER_EXTERNAL_URL;
+    if (externalUrl) {
+        const healthUrl = `${externalUrl.replace(/\/$/, "")}/health`;
+        const TEN_MINUTES_MS = 10 * 60 * 1000;
+        setInterval(() => {
+            fetch(healthUrl)
+                .then((res) => {
+                    if (!res.ok) {
+                        console.warn(`Keep-alive ping returned ${res.status}`);
+                    }
+                })
+                .catch((err) => {
+                    console.warn("Keep-alive ping failed:", err.message);
+                });
+        }, TEN_MINUTES_MS);
+    }
 });
