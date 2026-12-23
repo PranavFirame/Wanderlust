@@ -55,6 +55,11 @@ app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "/public")));
 
+// Lightweight health check endpoint (placed before session middleware to avoid creating DB sessions on pings)
+app.get("/health", (req, res) => {
+    res.status(200).json({ status: "ok" });
+});
+
 const store = MongoStore.create({
     mongoUrl: dbUrl,
     crypto: {
